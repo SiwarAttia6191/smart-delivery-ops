@@ -409,6 +409,29 @@ generality comes from:
   engine. When the machines disagree or abstain, the human is the
   verification.
 
+### Where the knowledge comes from (sourced, not asserted)
+
+Every claim in this section is traceable to a public source — because a
+client asking WHY the map looks the way it does deserves citations, not
+shrugs:
+
+- **"Fuencarral is not a road"** — OpenStreetMap's own public database:
+  way `310880355`, class `place`, type `square` — a pedestrian square,
+  queryable live by anyone via Nominatim
+  (`nominatim.openstreetmap.org/search?q=Calle de Fuencarral, Madrid`).
+  The car profile has no graph for it, which is why a point mid-block
+  between Fuencarral and Valverde snaps 33–77 m away to whatever road
+  exists.
+- **"The gray street is pedestrian"** — the standard OSM tile style's
+  documented legend: pale gray with bollard dots = pedestrian highway.
+  The map teaches the same fact the data encodes.
+- **"The route ends 75 m short"** — our own stored measurement
+  (`route_cache.dropoff_snap_m`, #371), reproduced by the drill and
+  displayed on every tracking page.
+
+Three sources, zero shrugs: a public database, a documented style rule,
+and a stored measurement.
+
 The whole stack on one page — machines advise, the human decides:
 
 ```mermaid

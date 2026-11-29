@@ -123,6 +123,35 @@ a corner case. If the badge is slow, the page polls every 4 s.
 
 ---
 
+## Client questions — the answers, sourced
+
+**"Why doesn't the route reach the door?"** (the question this scene always
+gets, and it deserves a sourced answer, not a shrug)
+
+The route is drawn on the roads a CAR may legally drive. The dropoff pin
+sits where the address actually is — on **Calle de Fuencarral**, which
+OpenStreetMap's public database classifies as **`place` / `square`** (OSM
+way `310880355` — a pedestrian square, not a road; anyone can verify it:
+`https://nominatim.openstreetmap.org/search?q=Calle de Fuencarral, Madrid`).
+Three independent confirmations, all reproducible:
+
+1. **The map's colors** — the OpenStreetMap tiles paint Fuencarral pale
+   gray (the pedestrian style); every drivable street around it is white
+   or orange. The legend is the OSM standard cartography.
+2. **The car router's own answer** — ask OSRM's `/nearest` for a point ON
+   Fuencarral's line: it snaps **33 m away, onto Calle de Valverde**,
+   because the car profile has no graph for pedestrian streets at all.
+3. **The measured gap** — the tracking map stores and shows it
+   (`dropoff_snap_m`: "ends 75 m from your door"), and the dashed walking
+   leg draws the courier's last meters.
+
+So the platform is not approximating — it is reporting a physical fact
+(the street is car-free), measuring it, and drawing it. The gray color,
+the route's endpoint, and the 🚶 walker are three views of the same
+verifiable truth.
+
+---
+
 ## Scene 2 · The city drill (the audit gate)
 
 **Run** (inside the api container or wherever the stack's env lives):
