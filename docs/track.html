@@ -261,6 +261,27 @@
         $("map-note").textContent = "Road geometry captured at creation (OSRM) — " +
           coords.length + " points · from " + routeLabels.pickup + " to " + routeLabels.dropoff +
           (snapNote ? " · " + snapNote : "");
+        // the WALKING LEG (#371 polish): where the road ends, the courier
+        // dismounts and walks to the door. Draw the dashed footpath and the
+        // walker on it - only when the gap is real (> 15 m of snap noise).
+        if (props.dropoff_snap_m != null && props.dropoff_snap_m > 15) {
+          const roadEnd = line[line.length - 1];
+          window.L.polyline([roadEnd, dropoffPoint], {
+            color: "#8a5a9e", weight: 3, dashArray: "5 9", opacity: 0.9,
+          }).addTo(routeLayer);
+          const mid = [
+            (roadEnd[0] + dropoffPoint[0]) / 2,
+            (roadEnd[1] + dropoffPoint[1]) / 2,
+          ];
+          const walker = window.L.divIcon({
+            className: "",
+            html: '<div style="font-size:26px;line-height:26px;' +
+                  'filter:drop-shadow(0 0 3px rgba(255,255,255,.9))">🚶</div>',
+            iconSize: [26, 26],
+            iconAnchor: [13, 13],
+          });
+          window.L.marker(mid, { icon: walker, interactive: false }).addTo(routeLayer);
+        }
       } else {
         throw new Error("no coordinates in the route payload");
       }
