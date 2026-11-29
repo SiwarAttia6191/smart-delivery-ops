@@ -31,6 +31,12 @@ from domain.models import KnowledgeChunk  # noqa: E402
 CHUNK_CHARS = 900
 CORPUS = [
     "docs/runbook.md",
+    # the guides (#365 follow-up): the routing guide carries the precision
+    # story (the witnesses, the gray-street explanation, the walking leg)
+    # and the demo runbook carries the sourced client answers - the copilot
+    # should answer client questions with the same knowledge the docs teach
+    "docs/guides/osrm-multi-city-routing.md",
+    "docs/guides/demo-runbook.md",
     *sorted(str(p).replace("\\", "/") for p in Path("docs/decisions").glob("*.md")),
 ]
 
