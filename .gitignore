@@ -47,6 +47,14 @@ data/transform/target/
 data/transform/logs/
 data/transform/.user.yml
 
+# dbt run artifacts that escaped into a misnamed directory (#380): a
+# Windows-style temp path (C:/Users/<user>/AppData/Local/Temp/dbt-*) handed
+# to the containerized dbt was taken as a RELATIVE path on Linux, creating a
+# literal "C:" folder under data/transform (the colon becomes a lookalike
+# U+F03A character on NTFS). Same class of output as target/ and logs/ —
+# never commit it.
+data/transform/C*/
+
 # OSRM map data (downloaded + prepared, ~100MB)
 data/osrm/
 
