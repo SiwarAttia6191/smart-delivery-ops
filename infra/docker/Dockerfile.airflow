@@ -43,6 +43,10 @@ RUN python -m venv /home/airflow/ml-venv \
 # of conflicting transitive pins, and an isolated venv sidesteps the problem
 # entirely while keeping `dbt` on PATH for the DAG's BashOperators.
 # (Image runs as the `airflow` user — /opt is not writable, home dir is.)
+# dbt >= 1.10 is required by the generic-test `arguments:` property (#381);
+# same window as the CI data-plane smoke lane (requirements-smoke.txt).
+# NOTE: the yml in data/transform and this pin must move together — a
+# scheduler image on dbt 1.9 cannot parse the migrated tests.
 RUN python -m venv /home/airflow/dbt-venv \
-    && /home/airflow/dbt-venv/bin/pip install --no-cache-dir "dbt-postgres==1.9.*"
+    && /home/airflow/dbt-venv/bin/pip install --no-cache-dir "dbt-postgres>=1.11.0,<1.12"
 ENV PATH="/home/airflow/dbt-venv/bin:${PATH}"

@@ -249,8 +249,13 @@ services:
     mem_limit: 512m
     # Transformation layer: staging + marts over the warehouse raw layer.
     # On-demand only (not part of `up -d`): docker compose run --rm dbt build
-    # Official dbt image — local Python is 3.14, dbt needs <= 3.12.
-    image: ghcr.io/dbt-labs/dbt-postgres:1.9.latest
+    # Built image, not the official one: dbt Labs stopped publishing the
+    # per-adapter images after 1.9 (#381), and the generic tests now use the
+    # `arguments:` property (dbt >= 1.10). This builds the same dbt window
+    # the CI data-plane smoke lane installs (requirements-smoke.txt).
+    build:
+      context: .
+      dockerfile: infra/docker/Dockerfile.dbt
     profiles: ["tools"]
     volumes:
       - ./data/transform:/usr/app

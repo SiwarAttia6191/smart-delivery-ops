@@ -26,8 +26,9 @@ models:
         tests:
           - not_null
           - between:
-              min: 0
-              max: 23
+              arguments:
+                min: 0
+                max: 23
       - name: orders
         tests: [non_negative]
 
@@ -56,8 +57,9 @@ models:
         tests:
           - not_null
           - between:
-              min: 0
-              max: 23
+              arguments:
+                min: 0
+                max: 23
       - name: available_drivers
         tests: [not_null, non_negative]
 
@@ -74,8 +76,9 @@ models:
         tests:
           - not_null
           - between:
-              min: 0
-              max: 23
+              arguments:
+                min: 0
+                max: 23
       - name: orders
         tests: [not_null, non_negative]
       - name: available_drivers
@@ -93,8 +96,9 @@ models:
         tests:
           - not_null
           - between:
-              min: 1.0
-              max: 2.0
+              arguments:
+                min: 1.0
+                max: 2.0
       - name: fee_per_km
         tests: [non_negative]
 

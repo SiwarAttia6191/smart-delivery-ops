@@ -35,7 +35,8 @@ sources:
             tests:
               - not_null
               - accepted_values:
-                  values: [created, assigned, status, paid]  # paid = the checkout seam (#164)
+                  arguments:
+                    values: [created, assigned, status, paid]  # paid = the checkout seam (#164)
               # NOTE: no unique-event_id test — the raw PK is (incarnation,
               # event_id) by design (#76 incarnation-safe replays): the same
               # event legitimately re-lands under a new deployment
@@ -44,7 +45,8 @@ sources:
           - name: schema_version
             tests:
               - accepted_values:
-                  values: [1]
+                  arguments:
+                    values: [1]
       - name: driver_events
         description: Driver availability transitions, deduped by event_id.
         columns:
@@ -58,8 +60,10 @@ sources:
             tests:
               - not_null
               - accepted_values:
-                  values: [availability, location_update]  # #60 hysteresis moves
+                  arguments:
+                    values: [availability, location_update]  # #60 hysteresis moves
           - name: schema_version
             tests:
               - accepted_values:
-                  values: [1]
+                  arguments:
+                    values: [1]
