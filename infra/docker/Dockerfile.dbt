@@ -1,0 +1,10 @@
+# dbt 1.11 for the compose `dbt` service (#381).
+#
+# dbt Labs stopped publishing the per-adapter images (ghcr.io/dbt-labs/
+# dbt-postgres) after 1.9, and the project's generic tests use the
+# `arguments:` property, which only dbt >= 1.10 understands. This installs
+# the same dbt window the CI data-plane smoke lane uses
+# (requirements-smoke.txt: dbt-postgres>=1.11.0,<1.12) so every lane that
+# parses data/transform speaks the same dbt.
+FROM python:3.11-slim
+RUN pip install --no-cache-dir "dbt-postgres>=1.11.0,<1.12"
