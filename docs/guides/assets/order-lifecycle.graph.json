@@ -1,0 +1,3148 @@
+{
+  "slice": "order-lifecycle",
+  "generated_at": "2026-12-21T00:23:44+00:00",
+  "generator": "scripts/execution_map.py (stdlib fallback for Testoor's Python flow)",
+  "source_files": [
+    "apps/api/routes/orders.py",
+    "domain/services/order_service.py",
+    "domain/services/pricing_service.py",
+    "domain/services/promotion_service.py",
+    "domain/services/geocoder.py",
+    "domain/services/route_service.py",
+    "domain/services/driver_matching_service.py",
+    "domain/services/demand_service.py",
+    "domain/services/eta_service.py",
+    "domain/services/eta_model_service.py",
+    "domain/services/tenant_service.py",
+    "domain/services/driver_event_service.py",
+    "domain/services/fuel_service.py",
+    "domain/services/fuel_adapters.py",
+    "domain/rules/geo.py",
+    "domain/rules/pricing_rules.py",
+    "domain/rules/driver_rules.py"
+  ],
+  "test_files": [
+    "tests/integration/test_api_orders.py",
+    "tests/integration/test_api_auth.py",
+    "tests/integration/test_api_fuel.py",
+    "tests/integration/test_api_loyalty.py",
+    "tests/integration/test_api_priority.py",
+    "tests/integration/test_api_promotions.py",
+    "tests/integration/test_api_reviews.py",
+    "tests/integration/test_geocode_precision.py",
+    "tests/integration/test_tenancy_api.py",
+    "tests/unit/test_order_lifecycle.py",
+    "tests/unit/test_pricing_service.py",
+    "tests/unit/test_geo_and_matching.py",
+    "tests/unit/test_geo_providers.py",
+    "tests/unit/test_geocoder.py",
+    "tests/unit/test_route_service.py",
+    "tests/unit/test_demand_service.py",
+    "tests/unit/test_eta_model_service.py",
+    "tests/unit/test_driver_location_updates.py",
+    "tests/unit/test_fuel_adapters.py",
+    "tests/unit/test_tenancy_isolation.py"
+  ],
+  "nodes": [
+    {
+      "id": "apps.api.routes.orders.assign_driver",
+      "module": "apps.api.routes.orders",
+      "qualname": "assign_driver",
+      "name": "assign_driver",
+      "file": "apps/api/routes/orders.py",
+      "line": 99
+    },
+    {
+      "id": "apps.api.routes.orders.create_order",
+      "module": "apps.api.routes.orders",
+      "qualname": "create_order",
+      "name": "create_order",
+      "file": "apps/api/routes/orders.py",
+      "line": 34
+    },
+    {
+      "id": "apps.api.routes.orders.get_order",
+      "module": "apps.api.routes.orders",
+      "qualname": "get_order",
+      "name": "get_order",
+      "file": "apps/api/routes/orders.py",
+      "line": 90
+    },
+    {
+      "id": "apps.api.routes.orders.get_order_route",
+      "module": "apps.api.routes.orders",
+      "qualname": "get_order_route",
+      "name": "get_order_route",
+      "file": "apps/api/routes/orders.py",
+      "line": 59
+    },
+    {
+      "id": "apps.api.routes.orders.list_orders",
+      "module": "apps.api.routes.orders",
+      "qualname": "list_orders",
+      "name": "list_orders",
+      "file": "apps/api/routes/orders.py",
+      "line": 81
+    },
+    {
+      "id": "apps.api.routes.orders.review_order",
+      "module": "apps.api.routes.orders",
+      "qualname": "review_order",
+      "name": "review_order",
+      "file": "apps/api/routes/orders.py",
+      "line": 146
+    },
+    {
+      "id": "apps.api.routes.orders.update_status",
+      "module": "apps.api.routes.orders",
+      "qualname": "update_status",
+      "name": "update_status",
+      "file": "apps/api/routes/orders.py",
+      "line": 114
+    },
+    {
+      "id": "domain.rules.driver_rules.assert_valid_vehicle",
+      "module": "domain.rules.driver_rules",
+      "qualname": "assert_valid_vehicle",
+      "name": "assert_valid_vehicle",
+      "file": "domain/rules/driver_rules.py",
+      "line": 16
+    },
+    {
+      "id": "domain.rules.driver_rules.is_eligible",
+      "module": "domain.rules.driver_rules",
+      "qualname": "is_eligible",
+      "name": "is_eligible",
+      "file": "domain/rules/driver_rules.py",
+      "line": 7
+    },
+    {
+      "id": "domain.rules.geo.CircuityAdjustedProvider.__init__",
+      "module": "domain.rules.geo",
+      "qualname": "CircuityAdjustedProvider.__init__",
+      "name": "__init__",
+      "file": "domain/rules/geo.py",
+      "line": 54
+    },
+    {
+      "id": "domain.rules.geo.CircuityAdjustedProvider.distance_km",
+      "module": "domain.rules.geo",
+      "qualname": "CircuityAdjustedProvider.distance_km",
+      "name": "distance_km",
+      "file": "domain/rules/geo.py",
+      "line": 59
+    },
+    {
+      "id": "domain.rules.geo.DistanceProvider.distance_km",
+      "module": "domain.rules.geo",
+      "qualname": "DistanceProvider.distance_km",
+      "name": "distance_km",
+      "file": "domain/rules/geo.py",
+      "line": 37
+    },
+    {
+      "id": "domain.rules.geo.HaversineProvider.distance_km",
+      "module": "domain.rules.geo",
+      "qualname": "HaversineProvider.distance_km",
+      "name": "distance_km",
+      "file": "domain/rules/geo.py",
+      "line": 46
+    },
+    {
+      "id": "domain.rules.geo.OsrmProvider.__init__",
+      "module": "domain.rules.geo",
+      "qualname": "OsrmProvider.__init__",
+      "name": "__init__",
+      "file": "domain/rules/geo.py",
+      "line": 69
+    },
+    {
+      "id": "domain.rules.geo.OsrmProvider.distance_km",
+      "module": "domain.rules.geo",
+      "qualname": "OsrmProvider.distance_km",
+      "name": "distance_km",
+      "file": "domain/rules/geo.py",
+      "line": 73
+    },
+    {
+      "id": "domain.rules.geo.build_provider",
+      "module": "domain.rules.geo",
+      "qualname": "build_provider",
+      "name": "build_provider",
+      "file": "domain/rules/geo.py",
+      "line": 88
+    },
+    {
+      "id": "domain.rules.geo.get_distance_provider",
+      "module": "domain.rules.geo",
+      "qualname": "get_distance_provider",
+      "name": "get_distance_provider",
+      "file": "domain/rules/geo.py",
+      "line": 99
+    },
+    {
+      "id": "domain.rules.geo.get_shadow_provider",
+      "module": "domain.rules.geo",
+      "qualname": "get_shadow_provider",
+      "name": "get_shadow_provider",
+      "file": "domain/rules/geo.py",
+      "line": 106
+    },
+    {
+      "id": "domain.rules.geo.haversine_km",
+      "module": "domain.rules.geo",
+      "qualname": "haversine_km",
+      "name": "haversine_km",
+      "file": "domain/rules/geo.py",
+      "line": 23
+    },
+    {
+      "id": "domain.rules.geo.parse_route_distance",
+      "module": "domain.rules.geo",
+      "qualname": "parse_route_distance",
+      "name": "parse_route_distance",
+      "file": "domain/rules/geo.py",
+      "line": 80
+    },
+    {
+      "id": "domain.rules.geo.resolve_distance",
+      "module": "domain.rules.geo",
+      "qualname": "resolve_distance",
+      "name": "resolve_distance",
+      "file": "domain/rules/geo.py",
+      "line": 127
+    },
+    {
+      "id": "domain.rules.pricing_rules.PriceBreakdown.as_dict",
+      "module": "domain.rules.pricing_rules",
+      "qualname": "PriceBreakdown.as_dict",
+      "name": "as_dict",
+      "file": "domain/rules/pricing_rules.py",
+      "line": 20
+    },
+    {
+      "id": "domain.rules.pricing_rules.compute_price",
+      "module": "domain.rules.pricing_rules",
+      "qualname": "compute_price",
+      "name": "compute_price",
+      "file": "domain/rules/pricing_rules.py",
+      "line": 45
+    },
+    {
+      "id": "domain.rules.pricing_rules.surge_multiplier",
+      "module": "domain.rules.pricing_rules",
+      "qualname": "surge_multiplier",
+      "name": "surge_multiplier",
+      "file": "domain/rules/pricing_rules.py",
+      "line": 29
+    },
+    {
+      "id": "domain.services.demand_service.derive_demand_ratio",
+      "module": "domain.services.demand_service",
+      "qualname": "derive_demand_ratio",
+      "name": "derive_demand_ratio",
+      "file": "domain/services/demand_service.py",
+      "line": 31
+    },
+    {
+      "id": "domain.services.driver_event_service._last_evented_position",
+      "module": "domain.services.driver_event_service",
+      "qualname": "_last_evented_position",
+      "name": "_last_evented_position",
+      "file": "domain/services/driver_event_service.py",
+      "line": 62
+    },
+    {
+      "id": "domain.services.driver_event_service._last_location_update_position",
+      "module": "domain.services.driver_event_service",
+      "qualname": "_last_location_update_position",
+      "name": "_last_location_update_position",
+      "file": "domain/services/driver_event_service.py",
+      "line": 82
+    },
+    {
+      "id": "domain.services.driver_event_service.record_availability_change",
+      "module": "domain.services.driver_event_service",
+      "qualname": "record_availability_change",
+      "name": "record_availability_change",
+      "file": "domain/services/driver_event_service.py",
+      "line": 27
+    },
+    {
+      "id": "domain.services.driver_event_service.record_location_update",
+      "module": "domain.services.driver_event_service",
+      "qualname": "record_location_update",
+      "name": "record_location_update",
+      "file": "domain/services/driver_event_service.py",
+      "line": 103
+    },
+    {
+      "id": "domain.services.driver_event_service.sweep_stale_drivers",
+      "module": "domain.services.driver_event_service",
+      "qualname": "sweep_stale_drivers",
+      "name": "sweep_stale_drivers",
+      "file": "domain/services/driver_event_service.py",
+      "line": 156
+    },
+    {
+      "id": "domain.services.driver_matching_service.find_nearest_driver",
+      "module": "domain.services.driver_matching_service",
+      "qualname": "find_nearest_driver",
+      "name": "find_nearest_driver",
+      "file": "domain/services/driver_matching_service.py",
+      "line": 35
+    },
+    {
+      "id": "domain.services.eta_model_service._registry_version",
+      "module": "domain.services.eta_model_service",
+      "qualname": "_registry_version",
+      "name": "_registry_version",
+      "file": "domain/services/eta_model_service.py",
+      "line": 41
+    },
+    {
+      "id": "domain.services.eta_model_service.build_features",
+      "module": "domain.services.eta_model_service",
+      "qualname": "build_features",
+      "name": "build_features",
+      "file": "domain/services/eta_model_service.py",
+      "line": 138
+    },
+    {
+      "id": "domain.services.eta_model_service.estimate_eta_minutes",
+      "module": "domain.services.eta_model_service",
+      "qualname": "estimate_eta_minutes",
+      "name": "estimate_eta_minutes",
+      "file": "domain/services/eta_model_service.py",
+      "line": 160
+    },
+    {
+      "id": "domain.services.eta_model_service.is_serving",
+      "module": "domain.services.eta_model_service",
+      "qualname": "is_serving",
+      "name": "is_serving",
+      "file": "domain/services/eta_model_service.py",
+      "line": 37
+    },
+    {
+      "id": "domain.services.eta_model_service.load_from_registry",
+      "module": "domain.services.eta_model_service",
+      "qualname": "load_from_registry",
+      "name": "load_from_registry",
+      "file": "domain/services/eta_model_service.py",
+      "line": 87
+    },
+    {
+      "id": "domain.services.eta_model_service.refresh_if_stale",
+      "module": "domain.services.eta_model_service",
+      "qualname": "refresh_if_stale",
+      "name": "refresh_if_stale",
+      "file": "domain/services/eta_model_service.py",
+      "line": 59
+    },
+    {
+      "id": "domain.services.eta_model_service.reset_state",
+      "module": "domain.services.eta_model_service",
+      "qualname": "reset_state",
+      "name": "reset_state",
+      "file": "domain/services/eta_model_service.py",
+      "line": 131
+    },
+    {
+      "id": "domain.services.eta_service.estimate_eta_minutes",
+      "module": "domain.services.eta_service",
+      "qualname": "estimate_eta_minutes",
+      "name": "estimate_eta_minutes",
+      "file": "domain/services/eta_service.py",
+      "line": 12
+    },
+    {
+      "id": "domain.services.fuel_adapters._parse_france_station",
+      "module": "domain.services.fuel_adapters",
+      "qualname": "_parse_france_station",
+      "name": "_parse_france_station",
+      "file": "domain/services/fuel_adapters.py",
+      "line": 62
+    },
+    {
+      "id": "domain.services.fuel_adapters.adapter_for",
+      "module": "domain.services.fuel_adapters",
+      "qualname": "adapter_for",
+      "name": "adapter_for",
+      "file": "domain/services/fuel_adapters.py",
+      "line": 125
+    },
+    {
+      "id": "domain.services.fuel_adapters.normalize_france",
+      "module": "domain.services.fuel_adapters",
+      "qualname": "normalize_france",
+      "name": "normalize_france",
+      "file": "domain/services/fuel_adapters.py",
+      "line": 105
+    },
+    {
+      "id": "domain.services.fuel_service._compute",
+      "module": "domain.services.fuel_service",
+      "qualname": "_compute",
+      "name": "_compute",
+      "file": "domain/services/fuel_service.py",
+      "line": 89
+    },
+    {
+      "id": "domain.services.fuel_service.actual",
+      "module": "domain.services.fuel_service",
+      "qualname": "actual",
+      "name": "actual",
+      "file": "domain/services/fuel_service.py",
+      "line": 35
+    },
+    {
+      "id": "domain.services.fuel_service.estimate",
+      "module": "domain.services.fuel_service",
+      "qualname": "estimate",
+      "name": "estimate",
+      "file": "domain/services/fuel_service.py",
+      "line": 27
+    },
+    {
+      "id": "domain.services.fuel_service.nearest_station_price",
+      "module": "domain.services.fuel_service",
+      "qualname": "nearest_station_price",
+      "name": "nearest_station_price",
+      "file": "domain/services/fuel_service.py",
+      "line": 44
+    },
+    {
+      "id": "domain.services.geocoder._cache_key",
+      "module": "domain.services.geocoder",
+      "qualname": "_cache_key",
+      "name": "_cache_key",
+      "file": "domain/services/geocoder.py",
+      "line": 117
+    },
+    {
+      "id": "domain.services.geocoder._forward",
+      "module": "domain.services.geocoder",
+      "qualname": "_forward",
+      "name": "_forward",
+      "file": "domain/services/geocoder.py",
+      "line": 167
+    },
+    {
+      "id": "domain.services.geocoder._http_json",
+      "module": "domain.services.geocoder",
+      "qualname": "_http_json",
+      "name": "_http_json",
+      "file": "domain/services/geocoder.py",
+      "line": 161
+    },
+    {
+      "id": "domain.services.geocoder._identity_tokens",
+      "module": "domain.services.geocoder",
+      "qualname": "_identity_tokens",
+      "name": "_identity_tokens",
+      "file": "domain/services/geocoder.py",
+      "line": 124
+    },
+    {
+      "id": "domain.services.geocoder._requested_house_number",
+      "module": "domain.services.geocoder",
+      "qualname": "_requested_house_number",
+      "name": "_requested_house_number",
+      "file": "domain/services/geocoder.py",
+      "line": 145
+    },
+    {
+      "id": "domain.services.geocoder._reverse",
+      "module": "domain.services.geocoder",
+      "qualname": "_reverse",
+      "name": "_reverse",
+      "file": "domain/services/geocoder.py",
+      "line": 182
+    },
+    {
+      "id": "domain.services.geocoder._snap",
+      "module": "domain.services.geocoder",
+      "qualname": "_snap",
+      "name": "_snap",
+      "file": "domain/services/geocoder.py",
+      "line": 198
+    },
+    {
+      "id": "domain.services.geocoder._streets_match",
+      "module": "domain.services.geocoder",
+      "qualname": "_streets_match",
+      "name": "_streets_match",
+      "file": "domain/services/geocoder.py",
+      "line": 134
+    },
+    {
+      "id": "domain.services.geocoder._verify",
+      "module": "domain.services.geocoder",
+      "qualname": "_verify",
+      "name": "_verify",
+      "file": "domain/services/geocoder.py",
+      "line": 214
+    },
+    {
+      "id": "domain.services.geocoder._worst",
+      "module": "domain.services.geocoder",
+      "qualname": "_worst",
+      "name": "_worst",
+      "file": "domain/services/geocoder.py",
+      "line": 151
+    },
+    {
+      "id": "domain.services.geocoder.geocode",
+      "module": "domain.services.geocoder",
+      "qualname": "geocode",
+      "name": "geocode",
+      "file": "domain/services/geocoder.py",
+      "line": 272
+    },
+    {
+      "id": "domain.services.order_service._event",
+      "module": "domain.services.order_service",
+      "qualname": "_event",
+      "name": "_event",
+      "file": "domain/services/order_service.py",
+      "line": 49
+    },
+    {
+      "id": "domain.services.order_service._free_driver",
+      "module": "domain.services.order_service",
+      "qualname": "_free_driver",
+      "name": "_free_driver",
+      "file": "domain/services/order_service.py",
+      "line": 69
+    },
+    {
+      "id": "domain.services.order_service._get_order",
+      "module": "domain.services.order_service",
+      "qualname": "_get_order",
+      "name": "_get_order",
+      "file": "domain/services/order_service.py",
+      "line": 62
+    },
+    {
+      "id": "domain.services.order_service.assign_driver",
+      "module": "domain.services.order_service",
+      "qualname": "assign_driver",
+      "name": "assign_driver",
+      "file": "domain/services/order_service.py",
+      "line": 233
+    },
+    {
+      "id": "domain.services.order_service.create_order",
+      "module": "domain.services.order_service",
+      "qualname": "create_order",
+      "name": "create_order",
+      "file": "domain/services/order_service.py",
+      "line": 82
+    },
+    {
+      "id": "domain.services.order_service.driver_distance_snapshot",
+      "module": "domain.services.order_service",
+      "qualname": "driver_distance_snapshot",
+      "name": "driver_distance_snapshot",
+      "file": "domain/services/order_service.py",
+      "line": 316
+    },
+    {
+      "id": "domain.services.order_service.get_order",
+      "module": "domain.services.order_service",
+      "qualname": "get_order",
+      "name": "get_order",
+      "file": "domain/services/order_service.py",
+      "line": 303
+    },
+    {
+      "id": "domain.services.order_service.list_orders",
+      "module": "domain.services.order_service",
+      "qualname": "list_orders",
+      "name": "list_orders",
+      "file": "domain/services/order_service.py",
+      "line": 307
+    },
+    {
+      "id": "domain.services.order_service.transition",
+      "module": "domain.services.order_service",
+      "qualname": "transition",
+      "name": "transition",
+      "file": "domain/services/order_service.py",
+      "line": 273
+    },
+    {
+      "id": "domain.services.pricing_service.Quote.as_dict",
+      "module": "domain.services.pricing_service",
+      "qualname": "Quote.as_dict",
+      "name": "as_dict",
+      "file": "domain/services/pricing_service.py",
+      "line": 23
+    },
+    {
+      "id": "domain.services.pricing_service.quote_delivery",
+      "module": "domain.services.pricing_service",
+      "qualname": "quote_delivery",
+      "name": "quote_delivery",
+      "file": "domain/services/pricing_service.py",
+      "line": 27
+    },
+    {
+      "id": "domain.services.promotion_service._expired",
+      "module": "domain.services.promotion_service",
+      "qualname": "_expired",
+      "name": "_expired",
+      "file": "domain/services/promotion_service.py",
+      "line": 19
+    },
+    {
+      "id": "domain.services.promotion_service.active_coupon",
+      "module": "domain.services.promotion_service",
+      "qualname": "active_coupon",
+      "name": "active_coupon",
+      "file": "domain/services/promotion_service.py",
+      "line": 29
+    },
+    {
+      "id": "domain.services.promotion_service.apply_discount",
+      "module": "domain.services.promotion_service",
+      "qualname": "apply_discount",
+      "name": "apply_discount",
+      "file": "domain/services/promotion_service.py",
+      "line": 47
+    },
+    {
+      "id": "domain.services.route_service._endpoint_gaps_m",
+      "module": "domain.services.route_service",
+      "qualname": "_endpoint_gaps_m",
+      "name": "_endpoint_gaps_m",
+      "file": "domain/services/route_service.py",
+      "line": 70
+    },
+    {
+      "id": "domain.services.route_service._fetch_geometry",
+      "module": "domain.services.route_service",
+      "qualname": "_fetch_geometry",
+      "name": "_fetch_geometry",
+      "file": "domain/services/route_service.py",
+      "line": 51
+    },
+    {
+      "id": "domain.services.route_service._rounded",
+      "module": "domain.services.route_service",
+      "qualname": "_rounded",
+      "name": "_rounded",
+      "file": "domain/services/route_service.py",
+      "line": 42
+    },
+    {
+      "id": "domain.services.route_service.capture_for_order",
+      "module": "domain.services.route_service",
+      "qualname": "capture_for_order",
+      "name": "capture_for_order",
+      "file": "domain/services/route_service.py",
+      "line": 89
+    },
+    {
+      "id": "domain.services.route_service.geojson_for_order",
+      "module": "domain.services.route_service",
+      "qualname": "geojson_for_order",
+      "name": "geojson_for_order",
+      "file": "domain/services/route_service.py",
+      "line": 163
+    },
+    {
+      "id": "domain.services.tenant_service.by_slug",
+      "module": "domain.services.tenant_service",
+      "qualname": "by_slug",
+      "name": "by_slug",
+      "file": "domain/services/tenant_service.py",
+      "line": 63
+    },
+    {
+      "id": "domain.services.tenant_service.context_tenant_id",
+      "module": "domain.services.tenant_service",
+      "qualname": "context_tenant_id",
+      "name": "context_tenant_id",
+      "file": "domain/services/tenant_service.py",
+      "line": 52
+    },
+    {
+      "id": "domain.services.tenant_service.default_id",
+      "module": "domain.services.tenant_service",
+      "qualname": "default_id",
+      "name": "default_id",
+      "file": "domain/services/tenant_service.py",
+      "line": 48
+    },
+    {
+      "id": "domain.services.tenant_service.effective_settings",
+      "module": "domain.services.tenant_service",
+      "qualname": "effective_settings",
+      "name": "effective_settings",
+      "file": "domain/services/tenant_service.py",
+      "line": 67
+    },
+    {
+      "id": "domain.services.tenant_service.resolve_default",
+      "module": "domain.services.tenant_service",
+      "qualname": "resolve_default",
+      "name": "resolve_default",
+      "file": "domain/services/tenant_service.py",
+      "line": 38
+    },
+    {
+      "id": "domain.services.tenant_service.set_overrides",
+      "module": "domain.services.tenant_service",
+      "qualname": "set_overrides",
+      "name": "set_overrides",
+      "file": "domain/services/tenant_service.py",
+      "line": 80
+    },
+    {
+      "id": "domain.services.tenant_service.stamp_payload",
+      "module": "domain.services.tenant_service",
+      "qualname": "stamp_payload",
+      "name": "stamp_payload",
+      "file": "domain/services/tenant_service.py",
+      "line": 88
+    }
+  ],
+  "edges": [
+    {
+      "from": "apps.api.routes.orders.assign_driver",
+      "to": "domain.services.order_service.assign_driver"
+    },
+    {
+      "from": "apps.api.routes.orders.create_order",
+      "to": "domain.services.order_service.create_order"
+    },
+    {
+      "from": "apps.api.routes.orders.get_order",
+      "to": "domain.services.order_service.get_order"
+    },
+    {
+      "from": "apps.api.routes.orders.get_order_route",
+      "to": "domain.services.route_service.geojson_for_order"
+    },
+    {
+      "from": "apps.api.routes.orders.list_orders",
+      "to": "domain.services.order_service.list_orders"
+    },
+    {
+      "from": "apps.api.routes.orders.update_status",
+      "to": "domain.services.order_service.transition"
+    },
+    {
+      "from": "domain.rules.geo.HaversineProvider.distance_km",
+      "to": "domain.rules.geo.haversine_km"
+    },
+    {
+      "from": "domain.rules.geo.OsrmProvider.distance_km",
+      "to": "domain.rules.geo.parse_route_distance"
+    },
+    {
+      "from": "domain.rules.geo.get_distance_provider",
+      "to": "domain.rules.geo.build_provider"
+    },
+    {
+      "from": "domain.rules.geo.get_shadow_provider",
+      "to": "domain.rules.geo.build_provider"
+    },
+    {
+      "from": "domain.rules.geo.resolve_distance",
+      "to": "domain.rules.geo.get_distance_provider"
+    },
+    {
+      "from": "domain.rules.geo.resolve_distance",
+      "to": "domain.rules.geo.get_shadow_provider"
+    },
+    {
+      "from": "domain.rules.pricing_rules.compute_price",
+      "to": "domain.rules.pricing_rules.surge_multiplier"
+    },
+    {
+      "from": "domain.services.driver_event_service.record_availability_change",
+      "to": "domain.services.tenant_service.stamp_payload"
+    },
+    {
+      "from": "domain.services.driver_event_service.record_location_update",
+      "to": "domain.rules.geo.haversine_km"
+    },
+    {
+      "from": "domain.services.driver_event_service.record_location_update",
+      "to": "domain.services.driver_event_service._last_evented_position"
+    },
+    {
+      "from": "domain.services.driver_event_service.record_location_update",
+      "to": "domain.services.driver_event_service._last_location_update_position"
+    },
+    {
+      "from": "domain.services.driver_event_service.record_location_update",
+      "to": "domain.services.tenant_service.stamp_payload"
+    },
+    {
+      "from": "domain.services.driver_event_service.sweep_stale_drivers",
+      "to": "domain.services.driver_event_service.record_availability_change"
+    },
+    {
+      "from": "domain.services.driver_matching_service.find_nearest_driver",
+      "to": "domain.rules.driver_rules.is_eligible"
+    },
+    {
+      "from": "domain.services.driver_matching_service.find_nearest_driver",
+      "to": "domain.rules.geo.resolve_distance"
+    },
+    {
+      "from": "domain.services.eta_model_service.estimate_eta_minutes",
+      "to": "domain.services.eta_model_service.build_features"
+    },
+    {
+      "from": "domain.services.eta_model_service.estimate_eta_minutes",
+      "to": "domain.services.eta_model_service.refresh_if_stale"
+    },
+    {
+      "from": "domain.services.eta_model_service.refresh_if_stale",
+      "to": "domain.services.eta_model_service._registry_version"
+    },
+    {
+      "from": "domain.services.eta_model_service.refresh_if_stale",
+      "to": "domain.services.eta_model_service.load_from_registry"
+    },
+    {
+      "from": "domain.services.fuel_adapters.normalize_france",
+      "to": "domain.services.fuel_adapters._parse_france_station"
+    },
+    {
+      "from": "domain.services.fuel_service.actual",
+      "to": "domain.services.fuel_service._compute"
+    },
+    {
+      "from": "domain.services.fuel_service.estimate",
+      "to": "domain.services.fuel_service._compute"
+    },
+    {
+      "from": "domain.services.fuel_service.nearest_station_price",
+      "to": "domain.rules.geo.haversine_km"
+    },
+    {
+      "from": "domain.services.geocoder._forward",
+      "to": "domain.services.geocoder._http_json"
+    },
+    {
+      "from": "domain.services.geocoder._reverse",
+      "to": "domain.services.geocoder._http_json"
+    },
+    {
+      "from": "domain.services.geocoder._streets_match",
+      "to": "domain.services.geocoder._identity_tokens"
+    },
+    {
+      "from": "domain.services.geocoder._verify",
+      "to": "domain.services.geocoder._requested_house_number"
+    },
+    {
+      "from": "domain.services.geocoder._verify",
+      "to": "domain.services.geocoder._reverse"
+    },
+    {
+      "from": "domain.services.geocoder._verify",
+      "to": "domain.services.geocoder._snap"
+    },
+    {
+      "from": "domain.services.geocoder._verify",
+      "to": "domain.services.geocoder._streets_match"
+    },
+    {
+      "from": "domain.services.geocoder._verify",
+      "to": "domain.services.geocoder._worst"
+    },
+    {
+      "from": "domain.services.geocoder.geocode",
+      "to": "domain.services.geocoder._cache_key"
+    },
+    {
+      "from": "domain.services.geocoder.geocode",
+      "to": "domain.services.geocoder._forward"
+    },
+    {
+      "from": "domain.services.geocoder.geocode",
+      "to": "domain.services.geocoder._verify"
+    },
+    {
+      "from": "domain.services.order_service._event",
+      "to": "domain.services.tenant_service.stamp_payload"
+    },
+    {
+      "from": "domain.services.order_service._free_driver",
+      "to": "domain.services.driver_event_service.record_availability_change"
+    },
+    {
+      "from": "domain.services.order_service.assign_driver",
+      "to": "domain.services.driver_event_service.record_availability_change"
+    },
+    {
+      "from": "domain.services.order_service.assign_driver",
+      "to": "domain.services.driver_matching_service.find_nearest_driver"
+    },
+    {
+      "from": "domain.services.order_service.assign_driver",
+      "to": "domain.services.order_service._event"
+    },
+    {
+      "from": "domain.services.order_service.assign_driver",
+      "to": "domain.services.order_service._get_order"
+    },
+    {
+      "from": "domain.services.order_service.create_order",
+      "to": "domain.services.demand_service.derive_demand_ratio"
+    },
+    {
+      "from": "domain.services.order_service.create_order",
+      "to": "domain.services.eta_model_service.estimate_eta_minutes"
+    },
+    {
+      "from": "domain.services.order_service.create_order",
+      "to": "domain.services.eta_model_service.is_serving"
+    },
+    {
+      "from": "domain.services.order_service.create_order",
+      "to": "domain.services.eta_service.estimate_eta_minutes"
+    },
+    {
+      "from": "domain.services.order_service.create_order",
+      "to": "domain.services.geocoder.geocode"
+    },
+    {
+      "from": "domain.services.order_service.create_order",
+      "to": "domain.services.order_service._event"
+    },
+    {
+      "from": "domain.services.order_service.create_order",
+      "to": "domain.services.pricing_service.quote_delivery"
+    },
+    {
+      "from": "domain.services.order_service.create_order",
+      "to": "domain.services.promotion_service.active_coupon"
+    },
+    {
+      "from": "domain.services.order_service.create_order",
+      "to": "domain.services.promotion_service.apply_discount"
+    },
+    {
+      "from": "domain.services.order_service.create_order",
+      "to": "domain.services.route_service.capture_for_order"
+    },
+    {
+      "from": "domain.services.order_service.create_order",
+      "to": "domain.services.tenant_service.context_tenant_id"
+    },
+    {
+      "from": "domain.services.order_service.create_order",
+      "to": "domain.services.tenant_service.effective_settings"
+    },
+    {
+      "from": "domain.services.order_service.driver_distance_snapshot",
+      "to": "domain.rules.geo.haversine_km"
+    },
+    {
+      "from": "domain.services.order_service.get_order",
+      "to": "domain.services.order_service._get_order"
+    },
+    {
+      "from": "domain.services.order_service.transition",
+      "to": "domain.services.order_service._event"
+    },
+    {
+      "from": "domain.services.order_service.transition",
+      "to": "domain.services.order_service._free_driver"
+    },
+    {
+      "from": "domain.services.order_service.transition",
+      "to": "domain.services.order_service._get_order"
+    },
+    {
+      "from": "domain.services.pricing_service.quote_delivery",
+      "to": "domain.rules.geo.resolve_distance"
+    },
+    {
+      "from": "domain.services.pricing_service.quote_delivery",
+      "to": "domain.rules.pricing_rules.compute_price"
+    },
+    {
+      "from": "domain.services.promotion_service.active_coupon",
+      "to": "domain.services.promotion_service._expired"
+    },
+    {
+      "from": "domain.services.promotion_service.active_coupon",
+      "to": "domain.services.tenant_service.context_tenant_id"
+    },
+    {
+      "from": "domain.services.route_service._endpoint_gaps_m",
+      "to": "domain.rules.geo.haversine_km"
+    },
+    {
+      "from": "domain.services.route_service.capture_for_order",
+      "to": "domain.rules.geo.haversine_km"
+    },
+    {
+      "from": "domain.services.route_service.capture_for_order",
+      "to": "domain.services.route_service._endpoint_gaps_m"
+    },
+    {
+      "from": "domain.services.route_service.capture_for_order",
+      "to": "domain.services.route_service._fetch_geometry"
+    },
+    {
+      "from": "domain.services.route_service.capture_for_order",
+      "to": "domain.services.route_service._rounded"
+    },
+    {
+      "from": "domain.services.route_service.geojson_for_order",
+      "to": "domain.services.route_service._rounded"
+    },
+    {
+      "from": "domain.services.tenant_service.context_tenant_id",
+      "to": "domain.services.tenant_service.default_id"
+    },
+    {
+      "from": "domain.services.tenant_service.default_id",
+      "to": "domain.services.tenant_service.resolve_default"
+    },
+    {
+      "from": "domain.services.tenant_service.effective_settings",
+      "to": "domain.services.tenant_service.context_tenant_id"
+    }
+  ],
+  "tours": [
+    {
+      "test": "tests/integration/test_api_auth.py::TestOpenReads::test_gets_stay_open_without_token",
+      "visited": [
+        "apps.api.routes.orders.list_orders",
+        "domain.services.order_service.list_orders"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_auth.py::TestOpenReads::test_quote_is_open_despite_being_a_post",
+      "visited": [
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.demand_service.derive_demand_ratio",
+        "domain.services.fuel_service._compute",
+        "domain.services.fuel_service.estimate",
+        "domain.services.fuel_service.nearest_station_price",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.default_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.resolve_default"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_auth.py::TestWriteWall::test_ops_role_can_create_and_advance_orders",
+      "visited": [
+        "apps.api.routes.orders.assign_driver",
+        "apps.api.routes.orders.create_order",
+        "domain.rules.driver_rules.is_eligible",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.demand_service.derive_demand_ratio",
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.driver_matching_service.find_nearest_driver",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_service.estimate_eta_minutes",
+        "domain.services.order_service._event",
+        "domain.services.order_service._get_order",
+        "domain.services.order_service.assign_driver",
+        "domain.services.order_service.create_order",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_fuel.py::TestFuelActuals::test_bicycle_burns_zero_honestly",
+      "visited": [
+        "domain.services.fuel_service._compute",
+        "domain.services.fuel_service.actual"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_fuel.py::TestFuelActuals::test_motorcycle_actual",
+      "visited": [
+        "domain.services.fuel_service._compute",
+        "domain.services.fuel_service.actual"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_fuel.py::TestFuelEstimate::test_estimate_is_absent_when_the_manifest_declares_no_fuel",
+      "visited": [
+        "domain.services.fuel_service._compute",
+        "domain.services.fuel_service.estimate"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_fuel.py::TestFuelEstimate::test_quote_carries_the_fuel_estimate",
+      "visited": [
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.fuel_service._compute",
+        "domain.services.fuel_service.estimate",
+        "domain.services.fuel_service.nearest_station_price",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_fuel.py::TestNearestStationPrice::test_quote_falls_back_to_the_manifest_without_cached_stations",
+      "visited": [
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.fuel_service._compute",
+        "domain.services.fuel_service.estimate",
+        "domain.services.fuel_service.nearest_station_price",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_fuel.py::TestNearestStationPrice::test_quote_uses_the_nearest_cached_station",
+      "visited": [
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.fuel_service._compute",
+        "domain.services.fuel_service.estimate",
+        "domain.services.fuel_service.nearest_station_price",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_fuel.py::TestSnapshotFuel::test_snapshot_sums_the_actual_burn",
+      "visited": [
+        "apps.api.routes.orders.assign_driver",
+        "apps.api.routes.orders.create_order",
+        "apps.api.routes.orders.list_orders",
+        "apps.api.routes.orders.update_status",
+        "domain.rules.driver_rules.is_eligible",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.driver_matching_service.find_nearest_driver",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_service.estimate_eta_minutes",
+        "domain.services.fuel_service._compute",
+        "domain.services.fuel_service.actual",
+        "domain.services.order_service._event",
+        "domain.services.order_service._free_driver",
+        "domain.services.order_service._get_order",
+        "domain.services.order_service.assign_driver",
+        "domain.services.order_service.create_order",
+        "domain.services.order_service.list_orders",
+        "domain.services.order_service.transition",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_loyalty.py::test_accrual_on_delivery_only",
+      "visited": [
+        "apps.api.routes.orders.assign_driver",
+        "apps.api.routes.orders.create_order",
+        "apps.api.routes.orders.update_status",
+        "domain.rules.driver_rules.is_eligible",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.driver_matching_service.find_nearest_driver",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_service.estimate_eta_minutes",
+        "domain.services.order_service._event",
+        "domain.services.order_service._free_driver",
+        "domain.services.order_service._get_order",
+        "domain.services.order_service.assign_driver",
+        "domain.services.order_service.create_order",
+        "domain.services.order_service.transition",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_loyalty.py::test_cancelled_order_accrues_nothing",
+      "visited": [
+        "apps.api.routes.orders.create_order",
+        "apps.api.routes.orders.update_status",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_service.estimate_eta_minutes",
+        "domain.services.order_service._event",
+        "domain.services.order_service._free_driver",
+        "domain.services.order_service._get_order",
+        "domain.services.order_service.create_order",
+        "domain.services.order_service.transition",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_loyalty.py::test_points_coupon_redeems_and_debits",
+      "visited": [
+        "apps.api.routes.orders.assign_driver",
+        "apps.api.routes.orders.create_order",
+        "apps.api.routes.orders.update_status",
+        "domain.rules.driver_rules.is_eligible",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.driver_matching_service.find_nearest_driver",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_service.estimate_eta_minutes",
+        "domain.services.order_service._event",
+        "domain.services.order_service._free_driver",
+        "domain.services.order_service._get_order",
+        "domain.services.order_service.assign_driver",
+        "domain.services.order_service.create_order",
+        "domain.services.order_service.transition",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.promotion_service._expired",
+        "domain.services.promotion_service.active_coupon",
+        "domain.services.promotion_service.apply_discount",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_loyalty.py::test_unaffordable_points_coupon_is_rejected_without_side_effects",
+      "visited": [
+        "apps.api.routes.orders.create_order",
+        "apps.api.routes.orders.list_orders",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.order_service.create_order",
+        "domain.services.order_service.list_orders",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.promotion_service._expired",
+        "domain.services.promotion_service.active_coupon",
+        "domain.services.promotion_service.apply_discount",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_orders.py::TestAddressSeam::test_pinned_dropoff_accepts_address_and_coordinates",
+      "visited": [
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.demand_service.derive_demand_ratio",
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.fuel_service._compute",
+        "domain.services.fuel_service.estimate",
+        "domain.services.fuel_service.nearest_station_price",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_orders.py::TestAddressSeam::test_quote_and_order_by_address_share_one_geocode",
+      "visited": [
+        "apps.api.routes.orders.create_order",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.demand_service.derive_demand_ratio",
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_service.estimate_eta_minutes",
+        "domain.services.fuel_service._compute",
+        "domain.services.fuel_service.estimate",
+        "domain.services.fuel_service.nearest_station_price",
+        "domain.services.geocoder._cache_key",
+        "domain.services.geocoder._forward",
+        "domain.services.geocoder._http_json",
+        "domain.services.geocoder._identity_tokens",
+        "domain.services.geocoder._requested_house_number",
+        "domain.services.geocoder._streets_match",
+        "domain.services.geocoder._verify",
+        "domain.services.geocoder._worst",
+        "domain.services.geocoder.geocode",
+        "domain.services.order_service._event",
+        "domain.services.order_service.create_order",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_orders.py::TestAddressSeam::test_unresolvable_address_maps_to_422",
+      "visited": [
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.geocoder._cache_key",
+        "domain.services.geocoder._forward",
+        "domain.services.geocoder._http_json",
+        "domain.services.geocoder.geocode",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_orders.py::TestAnalytics::test_summary_reflects_delivered_order",
+      "visited": [
+        "apps.api.routes.orders.assign_driver",
+        "apps.api.routes.orders.create_order",
+        "apps.api.routes.orders.update_status",
+        "domain.rules.driver_rules.is_eligible",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.demand_service.derive_demand_ratio",
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.driver_matching_service.find_nearest_driver",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_service.estimate_eta_minutes",
+        "domain.services.order_service._event",
+        "domain.services.order_service._free_driver",
+        "domain.services.order_service._get_order",
+        "domain.services.order_service.assign_driver",
+        "domain.services.order_service.create_order",
+        "domain.services.order_service.transition",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_orders.py::TestDriverEvents::test_registration_and_heartbeat_record_availability_changes",
+      "visited": [
+        "domain.rules.geo.haversine_km",
+        "domain.services.driver_event_service._last_evented_position",
+        "domain.services.driver_event_service._last_location_update_position",
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.driver_event_service.record_location_update",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_orders.py::TestOrderFlow::test_assign_without_drivers_conflict",
+      "visited": [
+        "apps.api.routes.orders.assign_driver",
+        "apps.api.routes.orders.create_order",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.demand_service.derive_demand_ratio",
+        "domain.services.driver_matching_service.find_nearest_driver",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_service.estimate_eta_minutes",
+        "domain.services.order_service._event",
+        "domain.services.order_service._get_order",
+        "domain.services.order_service.assign_driver",
+        "domain.services.order_service.create_order",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_orders.py::TestOrderFlow::test_assigned_status_via_endpoint_is_rejected",
+      "visited": [
+        "apps.api.routes.orders.create_order",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.demand_service.derive_demand_ratio",
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_service.estimate_eta_minutes",
+        "domain.services.order_service._event",
+        "domain.services.order_service.create_order",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_orders.py::TestOrderFlow::test_eta_heuristic_fallback_gauge_zero",
+      "visited": [
+        "apps.api.routes.orders.create_order",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.demand_service.derive_demand_ratio",
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_model_service.reset_state",
+        "domain.services.eta_service.estimate_eta_minutes",
+        "domain.services.order_service._event",
+        "domain.services.order_service.create_order",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_orders.py::TestOrderFlow::test_eta_model_serving_and_gauge",
+      "visited": [
+        "apps.api.routes.orders.create_order",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.demand_service.derive_demand_ratio",
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.eta_model_service.build_features",
+        "domain.services.eta_model_service.estimate_eta_minutes",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_model_service.refresh_if_stale",
+        "domain.services.order_service._event",
+        "domain.services.order_service.create_order",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_orders.py::TestOrderFlow::test_invalid_transition_conflict",
+      "visited": [
+        "apps.api.routes.orders.create_order",
+        "apps.api.routes.orders.update_status",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.demand_service.derive_demand_ratio",
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_service.estimate_eta_minutes",
+        "domain.services.order_service._event",
+        "domain.services.order_service._get_order",
+        "domain.services.order_service.create_order",
+        "domain.services.order_service.transition",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_orders.py::TestOrderFlow::test_order_not_found",
+      "visited": [
+        "apps.api.routes.orders.get_order",
+        "domain.services.order_service._get_order",
+        "domain.services.order_service.get_order"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_orders.py::TestOrderFlow::test_order_route_endpoint_serves_captured_geometry",
+      "visited": [
+        "apps.api.routes.orders.create_order",
+        "apps.api.routes.orders.get_order_route",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.demand_service.derive_demand_ratio",
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_service.estimate_eta_minutes",
+        "domain.services.order_service._event",
+        "domain.services.order_service.create_order",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.route_service._endpoint_gaps_m",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.route_service.geojson_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_orders.py::TestOrderFlow::test_order_route_unknown_order_404",
+      "visited": [
+        "apps.api.routes.orders.get_order_route"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_orders.py::TestOrderFlow::test_order_route_without_geometry_404",
+      "visited": [
+        "apps.api.routes.orders.create_order",
+        "apps.api.routes.orders.get_order_route",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.demand_service.derive_demand_ratio",
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_service.estimate_eta_minutes",
+        "domain.services.order_service._event",
+        "domain.services.order_service.create_order",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.route_service.geojson_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_orders.py::TestOrderFlow::test_quote_then_create_assign_deliver",
+      "visited": [
+        "apps.api.routes.orders.assign_driver",
+        "apps.api.routes.orders.create_order",
+        "apps.api.routes.orders.update_status",
+        "domain.rules.driver_rules.is_eligible",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.demand_service.derive_demand_ratio",
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.driver_matching_service.find_nearest_driver",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_service.estimate_eta_minutes",
+        "domain.services.fuel_service._compute",
+        "domain.services.fuel_service.estimate",
+        "domain.services.fuel_service.nearest_station_price",
+        "domain.services.order_service._event",
+        "domain.services.order_service._free_driver",
+        "domain.services.order_service._get_order",
+        "domain.services.order_service.assign_driver",
+        "domain.services.order_service.create_order",
+        "domain.services.order_service.transition",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_orders.py::TestOrderFlow::test_quote_without_forecasts_derives_neutral_ratio",
+      "visited": [
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.demand_service.derive_demand_ratio",
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.fuel_service._compute",
+        "domain.services.fuel_service.estimate",
+        "domain.services.fuel_service.nearest_station_price",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_orders.py::TestOutboxMetrics::test_metrics_calculate_age_from_driver_relay",
+      "visited": [
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_orders.py::TestOutboxMetrics::test_metrics_include_driver_backlog_and_quarantine",
+      "visited": [
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_priority.py::test_normal_order_ignores_the_bias",
+      "visited": [
+        "apps.api.routes.orders.assign_driver",
+        "apps.api.routes.orders.create_order",
+        "domain.rules.driver_rules.is_eligible",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.driver_matching_service.find_nearest_driver",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_service.estimate_eta_minutes",
+        "domain.services.order_service._event",
+        "domain.services.order_service._get_order",
+        "domain.services.order_service.assign_driver",
+        "domain.services.order_service.create_order",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_priority.py::test_priority_rides_order_and_event",
+      "visited": [
+        "apps.api.routes.orders.create_order",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_service.estimate_eta_minutes",
+        "domain.services.order_service._event",
+        "domain.services.order_service.create_order",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_priority.py::test_urgent_dispatch_favors_the_faster_vehicle",
+      "visited": [
+        "apps.api.routes.orders.assign_driver",
+        "apps.api.routes.orders.create_order",
+        "apps.api.routes.orders.update_status",
+        "domain.rules.driver_rules.is_eligible",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.driver_matching_service.find_nearest_driver",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_service.estimate_eta_minutes",
+        "domain.services.order_service._event",
+        "domain.services.order_service._free_driver",
+        "domain.services.order_service._get_order",
+        "domain.services.order_service.assign_driver",
+        "domain.services.order_service.create_order",
+        "domain.services.order_service.transition",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_promotions.py::TestCouponManagement::test_create_normalizes_and_lists",
+      "visited": [
+        "domain.services.tenant_service.context_tenant_id"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_promotions.py::TestCouponManagement::test_deactivate_then_404_on_unknown",
+      "visited": [
+        "domain.services.tenant_service.context_tenant_id"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_promotions.py::TestCouponManagement::test_duplicate_code_is_409",
+      "visited": [
+        "domain.services.tenant_service.context_tenant_id"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_promotions.py::TestQuoteDiscounts::test_amount_discount_is_capped_at_the_fee",
+      "visited": [
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.fuel_service._compute",
+        "domain.services.fuel_service.estimate",
+        "domain.services.fuel_service.nearest_station_price",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.promotion_service._expired",
+        "domain.services.promotion_service.active_coupon",
+        "domain.services.promotion_service.apply_discount",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_promotions.py::TestQuoteDiscounts::test_percent_line_is_auditable",
+      "visited": [
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.fuel_service._compute",
+        "domain.services.fuel_service.estimate",
+        "domain.services.fuel_service.nearest_station_price",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.promotion_service._expired",
+        "domain.services.promotion_service.active_coupon",
+        "domain.services.promotion_service.apply_discount",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_promotions.py::TestQuoteDiscounts::test_quote_never_ticks_the_redemption_counter",
+      "visited": [
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.fuel_service._compute",
+        "domain.services.fuel_service.estimate",
+        "domain.services.fuel_service.nearest_station_price",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.promotion_service._expired",
+        "domain.services.promotion_service.active_coupon",
+        "domain.services.promotion_service.apply_discount",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.default_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.resolve_default"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_promotions.py::TestQuoteDiscounts::test_rejections_are_one_uniform_422",
+      "visited": [
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.promotion_service._expired",
+        "domain.services.promotion_service.active_coupon",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.default_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.resolve_default"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_promotions.py::TestTenantScope::test_cross_tenant_code_is_invalid_and_invisible",
+      "visited": [
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.promotion_service.active_coupon",
+        "domain.services.tenant_service.by_slug",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.default_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.resolve_default"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_promotions.py::TestTenantScope::test_same_code_two_tenants_two_values",
+      "visited": [
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.fuel_service._compute",
+        "domain.services.fuel_service.estimate",
+        "domain.services.fuel_service.nearest_station_price",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.promotion_service._expired",
+        "domain.services.promotion_service.active_coupon",
+        "domain.services.promotion_service.apply_discount",
+        "domain.services.tenant_service.by_slug",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.default_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.resolve_default"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_reviews.py::TestQrCode::test_qr_endpoint_is_tenant_scoped",
+      "visited": [
+        "domain.services.tenant_service.context_tenant_id"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_reviews.py::TestQrCode::test_qr_endpoint_renders_svg",
+      "visited": [
+        "domain.services.tenant_service.context_tenant_id"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_reviews.py::TestQrCode::test_qr_rejects_non_http_targets",
+      "visited": [
+        "domain.services.tenant_service.context_tenant_id"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_reviews.py::test_cross_tenant_review_is_the_uniform_404",
+      "visited": [
+        "apps.api.routes.orders.assign_driver",
+        "apps.api.routes.orders.create_order",
+        "apps.api.routes.orders.review_order",
+        "apps.api.routes.orders.update_status",
+        "domain.rules.driver_rules.is_eligible",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.driver_matching_service.find_nearest_driver",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_service.estimate_eta_minutes",
+        "domain.services.order_service._event",
+        "domain.services.order_service._free_driver",
+        "domain.services.order_service._get_order",
+        "domain.services.order_service.assign_driver",
+        "domain.services.order_service.create_order",
+        "domain.services.order_service.transition",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_reviews.py::test_lifecycle_guard_and_one_review_per_order",
+      "visited": [
+        "apps.api.routes.orders.assign_driver",
+        "apps.api.routes.orders.create_order",
+        "apps.api.routes.orders.review_order",
+        "apps.api.routes.orders.update_status",
+        "domain.rules.driver_rules.is_eligible",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.driver_matching_service.find_nearest_driver",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_service.estimate_eta_minutes",
+        "domain.services.order_service._event",
+        "domain.services.order_service._free_driver",
+        "domain.services.order_service._get_order",
+        "domain.services.order_service.assign_driver",
+        "domain.services.order_service.create_order",
+        "domain.services.order_service.transition",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_reviews.py::test_rating_average_goes_live_in_the_sales_snapshot",
+      "visited": [
+        "apps.api.routes.orders.assign_driver",
+        "apps.api.routes.orders.create_order",
+        "apps.api.routes.orders.review_order",
+        "apps.api.routes.orders.update_status",
+        "domain.rules.driver_rules.is_eligible",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.driver_matching_service.find_nearest_driver",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_service.estimate_eta_minutes",
+        "domain.services.fuel_service._compute",
+        "domain.services.fuel_service.actual",
+        "domain.services.order_service._event",
+        "domain.services.order_service._free_driver",
+        "domain.services.order_service._get_order",
+        "domain.services.order_service.assign_driver",
+        "domain.services.order_service.create_order",
+        "domain.services.order_service.transition",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_reviews.py::test_rating_bounds_are_enforced",
+      "visited": [
+        "apps.api.routes.orders.assign_driver",
+        "apps.api.routes.orders.create_order",
+        "apps.api.routes.orders.update_status",
+        "domain.rules.driver_rules.is_eligible",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.driver_matching_service.find_nearest_driver",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_service.estimate_eta_minutes",
+        "domain.services.order_service._event",
+        "domain.services.order_service._free_driver",
+        "domain.services.order_service._get_order",
+        "domain.services.order_service.assign_driver",
+        "domain.services.order_service.create_order",
+        "domain.services.order_service.transition",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_api_reviews.py::test_restaurant_reviews_listing_and_average",
+      "visited": [
+        "apps.api.routes.orders.assign_driver",
+        "apps.api.routes.orders.create_order",
+        "apps.api.routes.orders.review_order",
+        "apps.api.routes.orders.update_status",
+        "domain.rules.driver_rules.is_eligible",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.driver_matching_service.find_nearest_driver",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_service.estimate_eta_minutes",
+        "domain.services.order_service._event",
+        "domain.services.order_service._free_driver",
+        "domain.services.order_service._get_order",
+        "domain.services.order_service.assign_driver",
+        "domain.services.order_service.create_order",
+        "domain.services.order_service.transition",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_geocode_precision.py::test_abstains_when_a_witness_names_nothing",
+      "visited": [
+        "domain.services.geocoder._identity_tokens",
+        "domain.services.geocoder._streets_match"
+      ]
+    },
+    {
+      "test": "tests/integration/test_geocode_precision.py::test_address_only_still_geocodes_and_verifies",
+      "visited": [
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.demand_service.derive_demand_ratio",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_service.estimate_eta_minutes",
+        "domain.services.order_service._event",
+        "domain.services.order_service.create_order",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.default_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.resolve_default",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_geocode_precision.py::test_geocode_caches_the_verdict",
+      "visited": [
+        "domain.services.geocoder._cache_key",
+        "domain.services.geocoder._identity_tokens",
+        "domain.services.geocoder._requested_house_number",
+        "domain.services.geocoder._streets_match",
+        "domain.services.geocoder._verify",
+        "domain.services.geocoder._worst",
+        "domain.services.geocoder.geocode"
+      ]
+    },
+    {
+      "test": "tests/integration/test_geocode_precision.py::test_identity_tokens_strip_the_generic",
+      "visited": [
+        "domain.services.geocoder._identity_tokens"
+      ]
+    },
+    {
+      "test": "tests/integration/test_geocode_precision.py::test_number_mismatch_is_the_lesser_offense",
+      "visited": [
+        "domain.services.geocoder._identity_tokens",
+        "domain.services.geocoder._requested_house_number",
+        "domain.services.geocoder._streets_match",
+        "domain.services.geocoder._verify",
+        "domain.services.geocoder._worst"
+      ]
+    },
+    {
+      "test": "tests/integration/test_geocode_precision.py::test_off_network_overrides_names",
+      "visited": [
+        "domain.services.geocoder._identity_tokens",
+        "domain.services.geocoder._requested_house_number",
+        "domain.services.geocoder._streets_match",
+        "domain.services.geocoder._verify",
+        "domain.services.geocoder._worst"
+      ]
+    },
+    {
+      "test": "tests/integration/test_geocode_precision.py::test_offline_witnesses_verdict_unverified_not_a_lie",
+      "visited": [
+        "domain.services.geocoder._identity_tokens",
+        "domain.services.geocoder._requested_house_number",
+        "domain.services.geocoder._streets_match",
+        "domain.services.geocoder._verify",
+        "domain.services.geocoder._worst"
+      ]
+    },
+    {
+      "test": "tests/integration/test_geocode_precision.py::test_ok_when_both_witnesses_agree",
+      "visited": [
+        "domain.services.geocoder._identity_tokens",
+        "domain.services.geocoder._requested_house_number",
+        "domain.services.geocoder._streets_match",
+        "domain.services.geocoder._verify",
+        "domain.services.geocoder._worst"
+      ]
+    },
+    {
+      "test": "tests/integration/test_geocode_precision.py::test_pinned_dropoff_never_calls_the_geocoder",
+      "visited": [
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.demand_service.derive_demand_ratio",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_service.estimate_eta_minutes",
+        "domain.services.order_service._event",
+        "domain.services.order_service.create_order",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.default_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.resolve_default",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/integration/test_geocode_precision.py::test_reverse_decides_only_when_the_snap_abstains",
+      "visited": [
+        "domain.services.geocoder._identity_tokens",
+        "domain.services.geocoder._requested_house_number",
+        "domain.services.geocoder._streets_match",
+        "domain.services.geocoder._verify",
+        "domain.services.geocoder._worst"
+      ]
+    },
+    {
+      "test": "tests/integration/test_geocode_precision.py::test_same_street_matches_across_article_noise",
+      "visited": [
+        "domain.services.geocoder._identity_tokens",
+        "domain.services.geocoder._streets_match"
+      ]
+    },
+    {
+      "test": "tests/integration/test_geocode_precision.py::test_snap_outranks_an_agreeing_reverse",
+      "visited": [
+        "domain.services.geocoder._identity_tokens",
+        "domain.services.geocoder._requested_house_number",
+        "domain.services.geocoder._streets_match",
+        "domain.services.geocoder._verify",
+        "domain.services.geocoder._worst"
+      ]
+    },
+    {
+      "test": "tests/integration/test_geocode_precision.py::test_street_mismatch_the_valverde_signature",
+      "visited": [
+        "domain.services.geocoder._identity_tokens",
+        "domain.services.geocoder._requested_house_number",
+        "domain.services.geocoder._streets_match",
+        "domain.services.geocoder._verify",
+        "domain.services.geocoder._worst"
+      ]
+    },
+    {
+      "test": "tests/integration/test_geocode_precision.py::test_the_parallel_street_does_not_match",
+      "visited": [
+        "domain.services.geocoder._identity_tokens",
+        "domain.services.geocoder._streets_match"
+      ]
+    },
+    {
+      "test": "tests/integration/test_tenancy_api.py::TestPerTenantPricing::test_config_roundtrip_and_effect_on_quotes",
+      "visited": [
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.fuel_service._compute",
+        "domain.services.fuel_service.estimate",
+        "domain.services.fuel_service.nearest_station_price",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.default_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.resolve_default",
+        "domain.services.tenant_service.set_overrides"
+      ]
+    },
+    {
+      "test": "tests/integration/test_tenancy_api.py::TestTenantOnboarding::test_admin_onboards_a_second_tenant",
+      "visited": [
+        "domain.services.tenant_service.by_slug"
+      ]
+    },
+    {
+      "test": "tests/integration/test_tenancy_api.py::TestTenantOnboarding::test_duplicate_slug_is_409",
+      "visited": [
+        "domain.services.tenant_service.by_slug"
+      ]
+    },
+    {
+      "test": "tests/integration/test_tenancy_api.py::TestTokenTenantBinding::test_write_is_stamped_with_the_callers_tenant",
+      "visited": [
+        "domain.services.tenant_service.context_tenant_id"
+      ]
+    },
+    {
+      "test": "tests/unit/test_demand_service.py::test_cancelled_orders_do_not_count",
+      "visited": [
+        "domain.services.demand_service.derive_demand_ratio"
+      ]
+    },
+    {
+      "test": "tests/unit/test_demand_service.py::test_hour_just_started_is_neutral",
+      "visited": [
+        "domain.services.demand_service.derive_demand_ratio"
+      ]
+    },
+    {
+      "test": "tests/unit/test_demand_service.py::test_no_forecast_is_neutral",
+      "visited": [
+        "domain.services.demand_service.derive_demand_ratio"
+      ]
+    },
+    {
+      "test": "tests/unit/test_demand_service.py::test_orders_outside_hour_or_zone_are_ignored",
+      "visited": [
+        "domain.services.demand_service.derive_demand_ratio"
+      ]
+    },
+    {
+      "test": "tests/unit/test_demand_service.py::test_ratio_is_capped_and_floored",
+      "visited": [
+        "domain.services.demand_service.derive_demand_ratio"
+      ]
+    },
+    {
+      "test": "tests/unit/test_demand_service.py::test_ratio_scales_with_elapsed_hour",
+      "visited": [
+        "domain.services.demand_service.derive_demand_ratio"
+      ]
+    },
+    {
+      "test": "tests/unit/test_demand_service.py::test_zero_forecast_is_neutral",
+      "visited": [
+        "domain.services.demand_service.derive_demand_ratio"
+      ]
+    },
+    {
+      "test": "tests/unit/test_driver_location_updates.py::test_large_move_emits_event",
+      "visited": [
+        "domain.rules.geo.haversine_km",
+        "domain.services.driver_event_service._last_evented_position",
+        "domain.services.driver_event_service._last_location_update_position",
+        "domain.services.driver_event_service.record_location_update",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/unit/test_driver_location_updates.py::test_offline_move_carries_available_false",
+      "visited": [
+        "domain.rules.geo.haversine_km",
+        "domain.services.driver_event_service._last_evented_position",
+        "domain.services.driver_event_service._last_location_update_position",
+        "domain.services.driver_event_service.record_location_update",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/unit/test_driver_location_updates.py::test_repeated_pings_emit_only_when_moving_again",
+      "visited": [
+        "domain.rules.geo.haversine_km",
+        "domain.services.driver_event_service._last_evented_position",
+        "domain.services.driver_event_service._last_location_update_position",
+        "domain.services.driver_event_service.record_location_update",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/unit/test_driver_location_updates.py::test_small_move_does_not_emit",
+      "visited": [
+        "domain.rules.geo.haversine_km",
+        "domain.services.driver_event_service._last_evented_position",
+        "domain.services.driver_event_service._last_location_update_position",
+        "domain.services.driver_event_service.record_location_update"
+      ]
+    },
+    {
+      "test": "tests/unit/test_driver_location_updates.py::test_sweep_forces_silent_driver_offline",
+      "visited": [
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.driver_event_service.sweep_stale_drivers",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/unit/test_driver_location_updates.py::test_sweep_spares_fresh_and_offline_drivers",
+      "visited": [
+        "domain.services.driver_event_service.sweep_stale_drivers"
+      ]
+    },
+    {
+      "test": "tests/unit/test_eta_model_service.py::test_build_features_matches_benchmark_convention",
+      "visited": [
+        "domain.services.eta_model_service.build_features"
+      ]
+    },
+    {
+      "test": "tests/unit/test_eta_model_service.py::test_heuristic_champion_unchanged",
+      "visited": [
+        "domain.services.eta_service.estimate_eta_minutes"
+      ]
+    },
+    {
+      "test": "tests/unit/test_eta_model_service.py::test_loaded_model_returns_rounded_eta",
+      "visited": [
+        "domain.services.eta_model_service.build_features",
+        "domain.services.eta_model_service.estimate_eta_minutes",
+        "domain.services.eta_model_service.refresh_if_stale",
+        "domain.services.eta_model_service.reset_state"
+      ]
+    },
+    {
+      "test": "tests/unit/test_eta_model_service.py::test_not_loaded_returns_none",
+      "visited": [
+        "domain.services.eta_model_service.estimate_eta_minutes",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_model_service.refresh_if_stale",
+        "domain.services.eta_model_service.reset_state"
+      ]
+    },
+    {
+      "test": "tests/unit/test_eta_model_service.py::test_prediction_failure_falls_back_to_none",
+      "visited": [
+        "domain.services.eta_model_service.build_features",
+        "domain.services.eta_model_service.estimate_eta_minutes",
+        "domain.services.eta_model_service.refresh_if_stale",
+        "domain.services.eta_model_service.reset_state"
+      ]
+    },
+    {
+      "test": "tests/unit/test_fuel_adapters.py::test_france_adapter_parses_the_real_shape",
+      "visited": [
+        "domain.services.fuel_adapters._parse_france_station",
+        "domain.services.fuel_adapters.normalize_france"
+      ]
+    },
+    {
+      "test": "tests/unit/test_fuel_adapters.py::test_fuel_kinds_are_normalized",
+      "visited": [
+        "domain.services.fuel_adapters._parse_france_station",
+        "domain.services.fuel_adapters.normalize_france"
+      ]
+    },
+    {
+      "test": "tests/unit/test_fuel_adapters.py::test_registry_keys_on_country_code",
+      "visited": [
+        "domain.services.fuel_adapters.adapter_for"
+      ]
+    },
+    {
+      "test": "tests/unit/test_fuel_adapters.py::test_updated_at_is_timezone_aware",
+      "visited": [
+        "domain.services.fuel_adapters._parse_france_station",
+        "domain.services.fuel_adapters.normalize_france"
+      ]
+    },
+    {
+      "test": "tests/unit/test_geo_and_matching.py::TestDriverMatching::test_no_eligible_driver_returns_none",
+      "visited": [
+        "domain.rules.driver_rules.is_eligible",
+        "domain.services.driver_matching_service.find_nearest_driver"
+      ]
+    },
+    {
+      "test": "tests/unit/test_geo_and_matching.py::TestDriverMatching::test_returns_nearest_eligible_driver",
+      "visited": [
+        "domain.rules.driver_rules.is_eligible",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.services.driver_matching_service.find_nearest_driver"
+      ]
+    },
+    {
+      "test": "tests/unit/test_geo_and_matching.py::TestDriverMatching::test_skips_unavailable_drivers",
+      "visited": [
+        "domain.rules.driver_rules.is_eligible",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.services.driver_matching_service.find_nearest_driver"
+      ]
+    },
+    {
+      "test": "tests/unit/test_geo_and_matching.py::TestDriverMatching::test_vehicle_filter",
+      "visited": [
+        "domain.rules.driver_rules.is_eligible",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.services.driver_matching_service.find_nearest_driver"
+      ]
+    },
+    {
+      "test": "tests/unit/test_geo_and_matching.py::TestHaversine::test_known_distance_tunis_to_la_marsa",
+      "visited": [
+        "domain.rules.geo.haversine_km"
+      ]
+    },
+    {
+      "test": "tests/unit/test_geo_and_matching.py::TestHaversine::test_symmetry",
+      "visited": [
+        "domain.rules.geo.haversine_km"
+      ]
+    },
+    {
+      "test": "tests/unit/test_geo_and_matching.py::TestHaversine::test_zero_distance",
+      "visited": [
+        "domain.rules.geo.haversine_km"
+      ]
+    },
+    {
+      "test": "tests/unit/test_geo_providers.py::TestServiceInjection::test_matching_uses_injected_provider",
+      "visited": [
+        "domain.rules.driver_rules.is_eligible",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.resolve_distance",
+        "domain.services.driver_matching_service.find_nearest_driver"
+      ]
+    },
+    {
+      "test": "tests/unit/test_geo_providers.py::TestServiceInjection::test_pricing_uses_injected_provider",
+      "visited": [
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.pricing_service.quote_delivery"
+      ]
+    },
+    {
+      "test": "tests/unit/test_geo_providers.py::test_build_provider_registry",
+      "visited": [
+        "domain.rules.geo.CircuityAdjustedProvider.__init__",
+        "domain.rules.geo.OsrmProvider.__init__",
+        "domain.rules.geo.build_provider"
+      ]
+    },
+    {
+      "test": "tests/unit/test_geo_providers.py::test_circuity_provider_multiplies_inner",
+      "visited": [
+        "domain.rules.geo.CircuityAdjustedProvider.__init__",
+        "domain.rules.geo.CircuityAdjustedProvider.distance_km"
+      ]
+    },
+    {
+      "test": "tests/unit/test_geo_providers.py::test_haversine_provider_matches_pure_function",
+      "visited": [
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.haversine_km"
+      ]
+    },
+    {
+      "test": "tests/unit/test_geo_providers.py::test_no_shadow_configured_is_silent",
+      "visited": [
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.resolve_distance"
+      ]
+    },
+    {
+      "test": "tests/unit/test_geo_providers.py::test_osrm_provider_parses_metres_to_km",
+      "visited": [
+        "domain.rules.geo.OsrmProvider.__init__",
+        "domain.rules.geo.OsrmProvider.distance_km",
+        "domain.rules.geo.parse_route_distance"
+      ]
+    },
+    {
+      "test": "tests/unit/test_geo_providers.py::test_osrm_provider_raises_on_empty_route",
+      "visited": [
+        "domain.rules.geo.OsrmProvider.__init__",
+        "domain.rules.geo.OsrmProvider.distance_km",
+        "domain.rules.geo.parse_route_distance"
+      ]
+    },
+    {
+      "test": "tests/unit/test_geo_providers.py::test_resolve_distance_survives_shadow_failure",
+      "visited": [
+        "domain.rules.geo.resolve_distance"
+      ]
+    },
+    {
+      "test": "tests/unit/test_geo_providers.py::test_resolve_distance_uses_champion_and_ignores_shadow_value",
+      "visited": [
+        "domain.rules.geo.CircuityAdjustedProvider.__init__",
+        "domain.rules.geo.CircuityAdjustedProvider.distance_km",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance"
+      ]
+    },
+    {
+      "test": "tests/unit/test_geocoder.py::test_cache_key_normalizes_case_and_whitespace",
+      "visited": [
+        "domain.services.geocoder._cache_key"
+      ]
+    },
+    {
+      "test": "tests/unit/test_geocoder.py::test_country_bias_is_omitted_when_unset",
+      "visited": [
+        "domain.services.geocoder._cache_key",
+        "domain.services.geocoder._forward",
+        "domain.services.geocoder._http_json",
+        "domain.services.geocoder._identity_tokens",
+        "domain.services.geocoder._requested_house_number",
+        "domain.services.geocoder._streets_match",
+        "domain.services.geocoder._verify",
+        "domain.services.geocoder._worst",
+        "domain.services.geocoder.geocode"
+      ]
+    },
+    {
+      "test": "tests/unit/test_geocoder.py::test_geocode_miss_stores_and_hit_skips_the_provider",
+      "visited": [
+        "domain.services.geocoder._cache_key",
+        "domain.services.geocoder._forward",
+        "domain.services.geocoder._http_json",
+        "domain.services.geocoder._identity_tokens",
+        "domain.services.geocoder._requested_house_number",
+        "domain.services.geocoder._streets_match",
+        "domain.services.geocoder._verify",
+        "domain.services.geocoder._worst",
+        "domain.services.geocoder.geocode"
+      ]
+    },
+    {
+      "test": "tests/unit/test_geocoder.py::test_unreachable_provider_raises_503_shape",
+      "visited": [
+        "domain.services.geocoder._cache_key",
+        "domain.services.geocoder._forward",
+        "domain.services.geocoder._http_json",
+        "domain.services.geocoder.geocode"
+      ]
+    },
+    {
+      "test": "tests/unit/test_geocoder.py::test_unresolvable_address_raises_422_shape",
+      "visited": [
+        "domain.services.geocoder._cache_key",
+        "domain.services.geocoder._forward",
+        "domain.services.geocoder._http_json",
+        "domain.services.geocoder.geocode"
+      ]
+    },
+    {
+      "test": "tests/unit/test_order_lifecycle.py::TestAssignAndTransitions::test_assign_rejects_non_pending",
+      "visited": [
+        "domain.rules.driver_rules.is_eligible",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.demand_service.derive_demand_ratio",
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.driver_matching_service.find_nearest_driver",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_service.estimate_eta_minutes",
+        "domain.services.order_service._event",
+        "domain.services.order_service._get_order",
+        "domain.services.order_service.assign_driver",
+        "domain.services.order_service.create_order",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.default_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.resolve_default",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/unit/test_order_lifecycle.py::TestAssignAndTransitions::test_assign_without_drivers_raises",
+      "visited": [
+        "domain.rules.driver_rules.is_eligible",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.demand_service.derive_demand_ratio",
+        "domain.services.driver_matching_service.find_nearest_driver",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_service.estimate_eta_minutes",
+        "domain.services.order_service._event",
+        "domain.services.order_service._get_order",
+        "domain.services.order_service.assign_driver",
+        "domain.services.order_service.create_order",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.default_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.resolve_default",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/unit/test_order_lifecycle.py::TestAssignAndTransitions::test_cancel_frees_driver",
+      "visited": [
+        "domain.rules.driver_rules.is_eligible",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.demand_service.derive_demand_ratio",
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.driver_matching_service.find_nearest_driver",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_service.estimate_eta_minutes",
+        "domain.services.order_service._event",
+        "domain.services.order_service._free_driver",
+        "domain.services.order_service._get_order",
+        "domain.services.order_service.assign_driver",
+        "domain.services.order_service.create_order",
+        "domain.services.order_service.transition",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.default_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.resolve_default",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/unit/test_order_lifecycle.py::TestAssignAndTransitions::test_full_happy_path",
+      "visited": [
+        "domain.rules.driver_rules.is_eligible",
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.demand_service.derive_demand_ratio",
+        "domain.services.driver_event_service.record_availability_change",
+        "domain.services.driver_matching_service.find_nearest_driver",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_service.estimate_eta_minutes",
+        "domain.services.order_service._event",
+        "domain.services.order_service._free_driver",
+        "domain.services.order_service._get_order",
+        "domain.services.order_service.assign_driver",
+        "domain.services.order_service.create_order",
+        "domain.services.order_service.transition",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.default_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.resolve_default",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/unit/test_order_lifecycle.py::TestAssignAndTransitions::test_invalid_skip_transition",
+      "visited": [
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.demand_service.derive_demand_ratio",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_service.estimate_eta_minutes",
+        "domain.services.order_service._event",
+        "domain.services.order_service._get_order",
+        "domain.services.order_service.create_order",
+        "domain.services.order_service.transition",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.default_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.resolve_default",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/unit/test_order_lifecycle.py::TestAssignAndTransitions::test_terminal_states_are_final",
+      "visited": [
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.demand_service.derive_demand_ratio",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_service.estimate_eta_minutes",
+        "domain.services.order_service._event",
+        "domain.services.order_service._free_driver",
+        "domain.services.order_service._get_order",
+        "domain.services.order_service.create_order",
+        "domain.services.order_service.transition",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.default_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.resolve_default",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/unit/test_order_lifecycle.py::TestCreateOrder::test_create_pending_order_with_quote",
+      "visited": [
+        "domain.rules.geo.HaversineProvider.distance_km",
+        "domain.rules.geo.build_provider",
+        "domain.rules.geo.get_distance_provider",
+        "domain.rules.geo.get_shadow_provider",
+        "domain.rules.geo.haversine_km",
+        "domain.rules.geo.resolve_distance",
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier",
+        "domain.services.demand_service.derive_demand_ratio",
+        "domain.services.eta_model_service.is_serving",
+        "domain.services.eta_service.estimate_eta_minutes",
+        "domain.services.order_service._event",
+        "domain.services.order_service.create_order",
+        "domain.services.pricing_service.quote_delivery",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.default_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.resolve_default",
+        "domain.services.tenant_service.stamp_payload"
+      ]
+    },
+    {
+      "test": "tests/unit/test_order_lifecycle.py::TestCreateOrder::test_unknown_customer_raises",
+      "visited": [
+        "domain.services.order_service.create_order"
+      ]
+    },
+    {
+      "test": "tests/unit/test_pricing_service.py::TestComputePrice::test_base_plus_distance",
+      "visited": [
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier"
+      ]
+    },
+    {
+      "test": "tests/unit/test_pricing_service.py::TestComputePrice::test_min_fee_floor",
+      "visited": [
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier"
+      ]
+    },
+    {
+      "test": "tests/unit/test_pricing_service.py::TestComputePrice::test_negative_demand_rejected",
+      "visited": [
+        "domain.rules.pricing_rules.compute_price"
+      ]
+    },
+    {
+      "test": "tests/unit/test_pricing_service.py::TestComputePrice::test_negative_distance_rejected",
+      "visited": [
+        "domain.rules.pricing_rules.compute_price"
+      ]
+    },
+    {
+      "test": "tests/unit/test_pricing_service.py::TestComputePrice::test_surge_applies_to_subtotal",
+      "visited": [
+        "domain.rules.pricing_rules.compute_price",
+        "domain.rules.pricing_rules.surge_multiplier"
+      ]
+    },
+    {
+      "test": "tests/unit/test_pricing_service.py::TestSurgeMultiplier::test_no_surge_below_tier1",
+      "visited": [
+        "domain.rules.pricing_rules.surge_multiplier"
+      ]
+    },
+    {
+      "test": "tests/unit/test_pricing_service.py::TestSurgeMultiplier::test_tier1_at_threshold",
+      "visited": [
+        "domain.rules.pricing_rules.surge_multiplier"
+      ]
+    },
+    {
+      "test": "tests/unit/test_pricing_service.py::TestSurgeMultiplier::test_tier2_at_threshold",
+      "visited": [
+        "domain.rules.pricing_rules.surge_multiplier"
+      ]
+    },
+    {
+      "test": "tests/unit/test_pricing_service.py::TestSurgeMultiplier::test_tier3_caps_extreme_demand",
+      "visited": [
+        "domain.rules.pricing_rules.surge_multiplier"
+      ]
+    },
+    {
+      "test": "tests/unit/test_route_service.py::test_capture_dedupes_by_rounded_pair",
+      "visited": [
+        "domain.rules.geo.haversine_km",
+        "domain.services.route_service._endpoint_gaps_m",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order"
+      ]
+    },
+    {
+      "test": "tests/unit/test_route_service.py::test_capture_survives_osrm_outage",
+      "visited": [
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order"
+      ]
+    },
+    {
+      "test": "tests/unit/test_route_service.py::test_geojson_for_order",
+      "visited": [
+        "domain.rules.geo.haversine_km",
+        "domain.services.route_service._endpoint_gaps_m",
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.capture_for_order",
+        "domain.services.route_service.geojson_for_order"
+      ]
+    },
+    {
+      "test": "tests/unit/test_route_service.py::test_geojson_missing_pair_returns_none",
+      "visited": [
+        "domain.services.route_service._rounded",
+        "domain.services.route_service.geojson_for_order"
+      ]
+    },
+    {
+      "test": "tests/unit/test_tenancy_isolation.py::TestContextResolution::test_a_claim_pins_the_tenant",
+      "visited": [
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.default_id",
+        "domain.services.tenant_service.resolve_default"
+      ]
+    },
+    {
+      "test": "tests/unit/test_tenancy_isolation.py::TestContextResolution::test_without_a_claim_the_default_tenant_answers",
+      "visited": [
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.default_id",
+        "domain.services.tenant_service.resolve_default"
+      ]
+    },
+    {
+      "test": "tests/unit/test_tenancy_isolation.py::TestPricingOverrides::test_effective_settings_merge_tenant_overrides",
+      "visited": [
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.default_id",
+        "domain.services.tenant_service.effective_settings",
+        "domain.services.tenant_service.resolve_default",
+        "domain.services.tenant_service.set_overrides"
+      ]
+    },
+    {
+      "test": "tests/unit/test_tenancy_isolation.py::TestPricingOverrides::test_set_overrides_rejects_unknown_keys",
+      "visited": [
+        "domain.services.tenant_service.resolve_default",
+        "domain.services.tenant_service.set_overrides"
+      ]
+    },
+    {
+      "test": "tests/unit/test_tenancy_isolation.py::TestPricingOverrides::test_tenant_without_overrides_gets_defaults_untouched",
+      "visited": [
+        "domain.services.tenant_service.context_tenant_id",
+        "domain.services.tenant_service.effective_settings"
+      ]
+    }
+  ],
+  "summary": {
+    "tests_run": 159,
+    "tests_touching_slice": 140,
+    "nodes": 83,
+    "edges": 76,
+    "visited_nodes": 73,
+    "unvisited_nodes": [
+      "domain.rules.driver_rules.assert_valid_vehicle",
+      "domain.rules.geo.DistanceProvider.distance_km",
+      "domain.rules.pricing_rules.PriceBreakdown.as_dict",
+      "domain.services.eta_model_service._registry_version",
+      "domain.services.eta_model_service.load_from_registry",
+      "domain.services.geocoder._reverse",
+      "domain.services.geocoder._snap",
+      "domain.services.order_service.driver_distance_snapshot",
+      "domain.services.pricing_service.Quote.as_dict",
+      "domain.services.route_service._fetch_geometry"
+    ]
+  },
+  "impact": {
+    "changed": "domain.services.order_service.create_order",
+    "reach": [
+      "apps.api.routes.orders.create_order",
+      "domain.services.order_service.create_order"
+    ],
+    "names": [
+      "create_order"
+    ],
+    "selected_by_test_text": [
+      "tests/integration/test_geocode_precision.py::test_abstains_when_a_witness_names_nothing",
+      "tests/integration/test_geocode_precision.py::test_address_only_still_geocodes_and_verifies",
+      "tests/integration/test_geocode_precision.py::test_geocode_caches_the_verdict",
+      "tests/integration/test_geocode_precision.py::test_identity_tokens_strip_the_generic",
+      "tests/integration/test_geocode_precision.py::test_number_mismatch_is_the_lesser_offense",
+      "tests/integration/test_geocode_precision.py::test_off_network_overrides_names",
+      "tests/integration/test_geocode_precision.py::test_offline_witnesses_verdict_unverified_not_a_lie",
+      "tests/integration/test_geocode_precision.py::test_ok_when_both_witnesses_agree",
+      "tests/integration/test_geocode_precision.py::test_pinned_dropoff_never_calls_the_geocoder",
+      "tests/integration/test_geocode_precision.py::test_quote_schema_accepts_both",
+      "tests/integration/test_geocode_precision.py::test_reverse_decides_only_when_the_snap_abstains",
+      "tests/integration/test_geocode_precision.py::test_same_street_matches_across_article_noise",
+      "tests/integration/test_geocode_precision.py::test_schema_accepts_both_address_and_coords",
+      "tests/integration/test_geocode_precision.py::test_schema_still_rejects_neither",
+      "tests/integration/test_geocode_precision.py::test_snap_outranks_an_agreeing_reverse",
+      "tests/integration/test_geocode_precision.py::test_street_mismatch_the_valverde_signature",
+      "tests/integration/test_geocode_precision.py::test_the_parallel_street_does_not_match",
+      "tests/unit/test_order_lifecycle.py::TestAssignAndTransitions::test_assign_rejects_non_pending",
+      "tests/unit/test_order_lifecycle.py::TestAssignAndTransitions::test_assign_without_drivers_raises",
+      "tests/unit/test_order_lifecycle.py::TestAssignAndTransitions::test_cancel_frees_driver",
+      "tests/unit/test_order_lifecycle.py::TestAssignAndTransitions::test_full_happy_path",
+      "tests/unit/test_order_lifecycle.py::TestAssignAndTransitions::test_invalid_skip_transition",
+      "tests/unit/test_order_lifecycle.py::TestAssignAndTransitions::test_terminal_states_are_final",
+      "tests/unit/test_order_lifecycle.py::TestCreateOrder::test_create_pending_order_with_quote",
+      "tests/unit/test_order_lifecycle.py::TestCreateOrder::test_unknown_customer_raises"
+    ],
+    "selected_by_tour": [
+      "tests/integration/test_api_auth.py::TestWriteWall::test_ops_role_can_create_and_advance_orders",
+      "tests/integration/test_api_fuel.py::TestSnapshotFuel::test_snapshot_sums_the_actual_burn",
+      "tests/integration/test_api_loyalty.py::test_accrual_on_delivery_only",
+      "tests/integration/test_api_loyalty.py::test_cancelled_order_accrues_nothing",
+      "tests/integration/test_api_loyalty.py::test_points_coupon_redeems_and_debits",
+      "tests/integration/test_api_loyalty.py::test_unaffordable_points_coupon_is_rejected_without_side_effects",
+      "tests/integration/test_api_orders.py::TestAddressSeam::test_quote_and_order_by_address_share_one_geocode",
+      "tests/integration/test_api_orders.py::TestAnalytics::test_summary_reflects_delivered_order",
+      "tests/integration/test_api_orders.py::TestOrderFlow::test_assign_without_drivers_conflict",
+      "tests/integration/test_api_orders.py::TestOrderFlow::test_assigned_status_via_endpoint_is_rejected",
+      "tests/integration/test_api_orders.py::TestOrderFlow::test_eta_heuristic_fallback_gauge_zero",
+      "tests/integration/test_api_orders.py::TestOrderFlow::test_eta_model_serving_and_gauge",
+      "tests/integration/test_api_orders.py::TestOrderFlow::test_invalid_transition_conflict",
+      "tests/integration/test_api_orders.py::TestOrderFlow::test_order_route_endpoint_serves_captured_geometry",
+      "tests/integration/test_api_orders.py::TestOrderFlow::test_order_route_without_geometry_404",
+      "tests/integration/test_api_orders.py::TestOrderFlow::test_quote_then_create_assign_deliver",
+      "tests/integration/test_api_priority.py::test_normal_order_ignores_the_bias",
+      "tests/integration/test_api_priority.py::test_priority_rides_order_and_event",
+      "tests/integration/test_api_priority.py::test_urgent_dispatch_favors_the_faster_vehicle",
+      "tests/integration/test_api_reviews.py::test_cross_tenant_review_is_the_uniform_404",
+      "tests/integration/test_api_reviews.py::test_lifecycle_guard_and_one_review_per_order",
+      "tests/integration/test_api_reviews.py::test_rating_average_goes_live_in_the_sales_snapshot",
+      "tests/integration/test_api_reviews.py::test_rating_bounds_are_enforced",
+      "tests/integration/test_api_reviews.py::test_restaurant_reviews_listing_and_average",
+      "tests/integration/test_geocode_precision.py::test_address_only_still_geocodes_and_verifies",
+      "tests/integration/test_geocode_precision.py::test_pinned_dropoff_never_calls_the_geocoder",
+      "tests/unit/test_order_lifecycle.py::TestAssignAndTransitions::test_assign_rejects_non_pending",
+      "tests/unit/test_order_lifecycle.py::TestAssignAndTransitions::test_assign_without_drivers_raises",
+      "tests/unit/test_order_lifecycle.py::TestAssignAndTransitions::test_cancel_frees_driver",
+      "tests/unit/test_order_lifecycle.py::TestAssignAndTransitions::test_full_happy_path",
+      "tests/unit/test_order_lifecycle.py::TestAssignAndTransitions::test_invalid_skip_transition",
+      "tests/unit/test_order_lifecycle.py::TestAssignAndTransitions::test_terminal_states_are_final",
+      "tests/unit/test_order_lifecycle.py::TestCreateOrder::test_create_pending_order_with_quote",
+      "tests/unit/test_order_lifecycle.py::TestCreateOrder::test_unknown_customer_raises"
+    ]
+  }
+}

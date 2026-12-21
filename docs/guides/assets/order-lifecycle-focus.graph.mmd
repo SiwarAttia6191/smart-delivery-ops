@@ -1,0 +1,157 @@
+flowchart LR
+  subgraph apps_api_routes_orders["apps.api.routes.orders"]
+    n0["create_order"]
+  end
+  subgraph domain_rules_geo["domain.rules.geo"]
+    n1["build_provider"]
+    n2["get_distance_provider"]
+    n3["get_shadow_provider"]
+    n4["haversine_km"]
+    n5["resolve_distance"]
+  end
+  subgraph domain_rules_pricing_rules["domain.rules.pricing_rules"]
+    n6["compute_price"]
+    n7["surge_multiplier"]
+  end
+  subgraph domain_services_demand_service["domain.services.demand_service"]
+    n8["derive_demand_ratio"]
+  end
+  subgraph domain_services_eta_model_service["domain.services.eta_model_service"]
+    n9["_registry_version"]
+    n10["build_features"]
+    n11["estimate_eta_minutes"]
+    n12["is_serving"]
+    n13["load_from_registry"]
+    n14["refresh_if_stale"]
+  end
+  subgraph domain_services_eta_service["domain.services.eta_service"]
+    n15["estimate_eta_minutes"]
+  end
+  subgraph domain_services_geocoder["domain.services.geocoder"]
+    n16["_cache_key"]
+    n17["_forward"]
+    n18["_http_json"]
+    n19["_identity_tokens"]
+    n20["_requested_house_number"]
+    n21["_reverse"]
+    n22["_snap"]
+    n23["_streets_match"]
+    n24["_verify"]
+    n25["_worst"]
+    n26["geocode"]
+  end
+  subgraph domain_services_order_service["domain.services.order_service"]
+    n27["_event"]
+    n28["create_order"]
+  end
+  subgraph domain_services_pricing_service["domain.services.pricing_service"]
+    n29["quote_delivery"]
+  end
+  subgraph domain_services_promotion_service["domain.services.promotion_service"]
+    n30["_expired"]
+    n31["active_coupon"]
+    n32["apply_discount"]
+  end
+  subgraph domain_services_route_service["domain.services.route_service"]
+    n33["_endpoint_gaps_m"]
+    n34["_fetch_geometry"]
+    n35["_rounded"]
+    n36["capture_for_order"]
+  end
+  subgraph domain_services_tenant_service["domain.services.tenant_service"]
+    n37["context_tenant_id"]
+    n38["default_id"]
+    n39["effective_settings"]
+    n40["resolve_default"]
+    n41["stamp_payload"]
+  end
+  n0 --> n28
+  n2 --> n1
+  n3 --> n1
+  n5 --> n2
+  n5 --> n3
+  n6 --> n7
+  n11 --> n10
+  n11 --> n14
+  n14 --> n9
+  n14 --> n13
+  n17 --> n18
+  n21 --> n18
+  n23 --> n19
+  n24 --> n20
+  n24 --> n21
+  n24 --> n22
+  n24 --> n23
+  n24 --> n25
+  n26 --> n16
+  n26 --> n17
+  n26 --> n24
+  n27 --> n41
+  n28 --> n8
+  n28 --> n11
+  n28 --> n12
+  n28 --> n15
+  n28 --> n26
+  n28 --> n27
+  n28 --> n29
+  n28 --> n31
+  n28 --> n32
+  n28 --> n36
+  n28 --> n37
+  n28 --> n39
+  n29 --> n5
+  n29 --> n6
+  n31 --> n30
+  n31 --> n37
+  n33 --> n4
+  n36 --> n4
+  n36 --> n33
+  n36 --> n34
+  n36 --> n35
+  n37 --> n38
+  n38 --> n40
+  n39 --> n37
+  classDef visited fill:#d1fae5,stroke:#047857;
+  classDef unvisited fill:#ffffff,stroke:#9ca3af,stroke-dasharray:5 5;
+  class n0 visited;
+  class n1 visited;
+  class n2 visited;
+  class n3 visited;
+  class n4 visited;
+  class n5 visited;
+  class n6 visited;
+  class n7 visited;
+  class n8 visited;
+  class n9 unvisited;
+  class n10 visited;
+  class n11 visited;
+  class n12 visited;
+  class n13 unvisited;
+  class n14 visited;
+  class n15 visited;
+  class n16 visited;
+  class n17 visited;
+  class n18 visited;
+  class n19 visited;
+  class n20 visited;
+  class n21 unvisited;
+  class n22 unvisited;
+  class n23 visited;
+  class n24 visited;
+  class n25 visited;
+  class n26 visited;
+  class n27 visited;
+  class n28 visited;
+  class n29 visited;
+  class n30 visited;
+  class n31 visited;
+  class n32 visited;
+  class n33 visited;
+  class n34 unvisited;
+  class n35 visited;
+  class n36 visited;
+  class n37 visited;
+  class n38 visited;
+  class n39 visited;
+  class n40 visited;
+  class n41 visited;
