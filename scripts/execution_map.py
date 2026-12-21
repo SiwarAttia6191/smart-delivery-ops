@@ -84,6 +84,15 @@ DEFAULT_TESTS: tuple[str, ...] = (
     "tests/unit/test_tenancy_isolation.py",
 )
 
+# Wall-clock-sensitive tests: the 429 flood test depends on the limiter's
+# token bucket NOT refilling between 61 rapid requests. sys.setprofile slows
+# each request enough that the bucket refills and the 61st passes with 200.
+# Profiling is suspended for these tests (they are recorded as "not toured");
+# the limiter's other paths stay covered by the non-flood rate-limit tests.
+TIMING_SENSITIVE_TESTS: frozenset[str] = frozenset(
+    {"tests/unit/test_rate_limit.py::test_quote_path_floods_into_429"}
+)
+
 
 @dataclass(frozen=True)
 class FunctionInfo:
@@ -324,8 +333,14 @@ class TourPlugin:
     @pytest.hookimpl(hookwrapper=True)
     def pytest_runtest_call(self, item: Any) -> Iterator[None]:
         self.all_tests.append(item.nodeid)
-        self.current = item.nodeid
         self.tours.setdefault(item.nodeid, set())
+        if item.nodeid in TIMING_SENSITIVE_TESTS:
+            # Suspend recording (the thread profiler stays installed but
+            # records nothing while self.current is None) so the profiler's
+            # per-call overhead cannot change a wall-clock assertion.
+            self.current = None
+        else:
+            self.current = item.nodeid
         old = sys.getprofile()
         sys.setprofile(self._profile)
         try:
