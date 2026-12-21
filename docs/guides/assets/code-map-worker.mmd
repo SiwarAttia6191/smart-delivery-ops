@@ -1,0 +1,83 @@
+flowchart LR
+  subgraph apps_worker_ingest["apps.worker.ingest"]
+    n0["RawDriverEventStore.__init__"]
+    n1["RawEventStore.__init__"]
+    n2["RawEventStore._dead_letter_table"]
+    n3["RawEventStore._ensure_database"]
+    n4["RawEventStore._qualified"]
+    n5["RawEventStore._quarantine"]
+    n6["RawEventStore.ensure"]
+    n7["RawEventStore.store"]
+    n8["_parse_message"]
+    n9["_request_shutdown"]
+    n10["main"]
+    n11["parse_driver_message"]
+    n12["parse_message"]
+  end
+  subgraph apps_worker_relay["apps.worker.relay"]
+    n13["EventPublisher.flush"]
+    n14["EventPublisher.produce"]
+    n15["EventPublisher.take_delivery_failures"]
+    n16["KafkaEventPublisher.__init__"]
+    n17["KafkaEventPublisher._on_delivery"]
+    n18["KafkaEventPublisher.flush"]
+    n19["KafkaEventPublisher.produce"]
+    n20["KafkaEventPublisher.take_delivery_failures"]
+    n21["_relay_once"]
+    n22["_request_shutdown"]
+    n23["driver_event_record"]
+    n24["event_record"]
+    n25["main"]
+    n26["migrate_legacy_deployment"]
+    n27["relay_driver_events_once"]
+    n28["relay_once"]
+    n29["set_incarnation"]
+  end
+  n5 --> n2
+  n6 --> n2
+  n6 --> n3
+  n6 --> n4
+  n7 --> n4
+  n7 --> n5
+  n10 --> n11
+  n10 --> n12
+  n11 --> n8
+  n12 --> n8
+  n25 --> n26
+  n25 --> n27
+  n25 --> n28
+  n25 --> n29
+  n27 --> n21
+  n28 --> n21
+  classDef visited fill:#d1fae5,stroke:#047857;
+  classDef unvisited fill:#ffffff,stroke:#9ca3af,stroke-dasharray:5 5;
+  class n0 visited;
+  class n1 visited;
+  class n2 visited;
+  class n3 unvisited;
+  class n4 visited;
+  class n5 visited;
+  class n6 visited;
+  class n7 visited;
+  class n8 visited;
+  class n9 unvisited;
+  class n10 unvisited;
+  class n11 visited;
+  class n12 visited;
+  class n13 unvisited;
+  class n14 unvisited;
+  class n15 unvisited;
+  class n16 unvisited;
+  class n17 unvisited;
+  class n18 unvisited;
+  class n19 unvisited;
+  class n20 unvisited;
+  class n21 visited;
+  class n22 unvisited;
+  class n23 visited;
+  class n24 visited;
+  class n25 unvisited;
+  class n26 unvisited;
+  class n27 visited;
+  class n28 visited;
+  class n29 visited;

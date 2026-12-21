@@ -1,0 +1,50 @@
+flowchart LR
+  subgraph dashboard_app["dashboard.app"]
+    n0["_daily"]
+    n1["_forecast"]
+    n2["_kpi"]
+    n3["_nan0"]
+    n4["_tenant_daily"]
+    n5["_tenant_names"]
+    n6["_tenants"]
+    n7["_utilization"]
+    n8["_zones"]
+  end
+  subgraph dashboard_queries["dashboard.queries"]
+    n9["_read"]
+    n10["daily_summary"]
+    n11["demand_supply_by_zone"]
+    n12["driver_utilization"]
+    n13["forecast_vs_actual"]
+    n14["ops_engine"]
+    n15["tenant_daily"]
+    n16["tenant_names"]
+    n17["warehouse_engine"]
+  end
+  n2 --> n3
+  n10 --> n9
+  n11 --> n9
+  n12 --> n9
+  n13 --> n9
+  n15 --> n9
+  n16 --> n9
+  classDef visited fill:#d1fae5,stroke:#047857;
+  classDef unvisited fill:#ffffff,stroke:#9ca3af,stroke-dasharray:5 5;
+  class n0 unvisited;
+  class n1 unvisited;
+  class n2 unvisited;
+  class n3 unvisited;
+  class n4 unvisited;
+  class n5 unvisited;
+  class n6 unvisited;
+  class n7 unvisited;
+  class n8 unvisited;
+  class n9 unvisited;
+  class n10 unvisited;
+  class n11 unvisited;
+  class n12 unvisited;
+  class n13 unvisited;
+  class n14 unvisited;
+  class n15 unvisited;
+  class n16 unvisited;
+  class n17 unvisited;

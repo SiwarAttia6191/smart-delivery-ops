@@ -1,0 +1,506 @@
+flowchart LR
+  subgraph domain_city_config["domain.city_config"]
+    n0["CityConfig._valid_iana_zone"]
+    n1["available_cities"]
+    n2["ensure_business_timezone"]
+    n3["load_city_config"]
+    n4["load_city_manifest_json"]
+  end
+  subgraph domain_models_conversation["domain.models.conversation"]
+    n5["Conversation.__repr__"]
+    n6["ConversationMessage.__repr__"]
+    n7["_utcnow"]
+  end
+  subgraph domain_models_coupon["domain.models.coupon"]
+    n8["Coupon.__repr__"]
+    n9["_utcnow"]
+  end
+  subgraph domain_models_customer["domain.models.customer"]
+    n10["Customer.__repr__"]
+    n11["_utcnow"]
+  end
+  subgraph domain_models_customer_otp["domain.models.customer_otp"]
+    n12["CustomerOtp.__repr__"]
+    n13["_utcnow"]
+  end
+  subgraph domain_models_demand_forecast["domain.models.demand_forecast"]
+    n14["DemandForecast.__repr__"]
+    n15["_utcnow"]
+  end
+  subgraph domain_models_deployment_state["domain.models.deployment_state"]
+    n16["DeploymentState.__repr__"]
+    n17["_utcnow"]
+  end
+  subgraph domain_models_driver["domain.models.driver"]
+    n18["Driver.__repr__"]
+    n19["_utcnow"]
+  end
+  subgraph domain_models_driver_event["domain.models.driver_event"]
+    n20["_utcnow"]
+  end
+  subgraph domain_models_driver_relay_dead_letter["domain.models.driver_relay_dead_letter"]
+    n21["_utcnow"]
+  end
+  subgraph domain_models_fuel_station["domain.models.fuel_station"]
+    n22["FuelPriceStation.__repr__"]
+    n23["_utcnow"]
+  end
+  subgraph domain_models_geocode_cache["domain.models.geocode_cache"]
+    n24["GeocodeCache.__repr__"]
+    n25["_utcnow"]
+  end
+  subgraph domain_models_knowledge_chunk["domain.models.knowledge_chunk"]
+    n26["KnowledgeChunk.__repr__"]
+    n27["_utcnow"]
+  end
+  subgraph domain_models_memory["domain.models.memory"]
+    n28["Memory.__repr__"]
+    n29["_utcnow"]
+  end
+  subgraph domain_models_menu_item["domain.models.menu_item"]
+    n30["MenuItem.__repr__"]
+    n31["_utcnow"]
+  end
+  subgraph domain_models_order["domain.models.order"]
+    n32["Order.delivery_minutes"]
+    n33["_utcnow"]
+    n34["_uuid"]
+  end
+  subgraph domain_models_order_event["domain.models.order_event"]
+    n35["_utcnow"]
+  end
+  subgraph domain_models_payment["domain.models.payment"]
+    n36["Payment.__repr__"]
+    n37["_utcnow"]
+  end
+  subgraph domain_models_relay_dead_letter["domain.models.relay_dead_letter"]
+    n38["_utcnow"]
+  end
+  subgraph domain_models_relay_state["domain.models.relay_state"]
+    n39["_utcnow"]
+  end
+  subgraph domain_models_restaurant["domain.models.restaurant"]
+    n40["Restaurant.__repr__"]
+    n41["_utcnow"]
+  end
+  subgraph domain_models_review["domain.models.review"]
+    n42["OrderReview.__repr__"]
+    n43["_utcnow"]
+  end
+  subgraph domain_models_route_cache["domain.models.route_cache"]
+    n44["RouteCache.__repr__"]
+    n45["_utcnow"]
+  end
+  subgraph domain_models_tenant["domain.models.tenant"]
+    n46["Tenant.__repr__"]
+    n47["_utcnow"]
+  end
+  subgraph domain_models_user["domain.models.user"]
+    n48["User.__repr__"]
+    n49["_utcnow"]
+  end
+  subgraph domain_rules_driver_rules["domain.rules.driver_rules"]
+    n50["assert_valid_vehicle"]
+    n51["is_eligible"]
+  end
+  subgraph domain_rules_geo["domain.rules.geo"]
+    n52["CircuityAdjustedProvider.__init__"]
+    n53["CircuityAdjustedProvider.distance_km"]
+    n54["DistanceProvider.distance_km"]
+    n55["HaversineProvider.distance_km"]
+    n56["OsrmProvider.__init__"]
+    n57["OsrmProvider.distance_km"]
+    n58["build_provider"]
+    n59["get_distance_provider"]
+    n60["get_shadow_provider"]
+    n61["haversine_km"]
+    n62["parse_route_distance"]
+    n63["resolve_distance"]
+  end
+  subgraph domain_rules_pricing_rules["domain.rules.pricing_rules"]
+    n64["PriceBreakdown.as_dict"]
+    n65["compute_price"]
+    n66["surge_multiplier"]
+  end
+  subgraph domain_services_customer_identity_service["domain.services.customer_identity_service"]
+    n67["_code"]
+    n68["_hash"]
+    n69["issue_otp"]
+    n70["otp_ttl_seconds"]
+    n71["verify_otp"]
+  end
+  subgraph domain_services_demand_service["domain.services.demand_service"]
+    n72["derive_demand_ratio"]
+  end
+  subgraph domain_services_deployment_service["domain.services.deployment_service"]
+    n73["incarnation_for"]
+    n74["reset_cache"]
+  end
+  subgraph domain_services_driver_event_service["domain.services.driver_event_service"]
+    n75["_last_evented_position"]
+    n76["_last_location_update_position"]
+    n77["record_availability_change"]
+    n78["record_location_update"]
+    n79["sweep_stale_drivers"]
+  end
+  subgraph domain_services_driver_matching_service["domain.services.driver_matching_service"]
+    n80["find_nearest_driver"]
+  end
+  subgraph domain_services_eta_model_service["domain.services.eta_model_service"]
+    n81["_registry_version"]
+    n82["build_features"]
+    n83["estimate_eta_minutes"]
+    n84["is_serving"]
+    n85["load_from_registry"]
+    n86["refresh_if_stale"]
+    n87["reset_state"]
+  end
+  subgraph domain_services_eta_service["domain.services.eta_service"]
+    n88["estimate_eta_minutes"]
+  end
+  subgraph domain_services_fuel_adapters["domain.services.fuel_adapters"]
+    n89["_parse_france_station"]
+    n90["adapter_for"]
+    n91["normalize_france"]
+  end
+  subgraph domain_services_fuel_service["domain.services.fuel_service"]
+    n92["_compute"]
+    n93["actual"]
+    n94["estimate"]
+    n95["nearest_station_price"]
+  end
+  subgraph domain_services_geocoder["domain.services.geocoder"]
+    n96["_cache_key"]
+    n97["_forward"]
+    n98["_http_json"]
+    n99["_identity_tokens"]
+    n100["_requested_house_number"]
+    n101["_reverse"]
+    n102["_snap"]
+    n103["_streets_match"]
+    n104["_verify"]
+    n105["_worst"]
+    n106["geocode"]
+  end
+  subgraph domain_services_import_service["domain.services.import_service"]
+    n107["_classify"]
+    n108["_find_existing"]
+    n109["_pace"]
+    n110["_row_values"]
+    n111["_validate_and_geocode"]
+    n112["import_rows"]
+    n113["preview_rows"]
+  end
+  subgraph domain_services_memory_service["domain.services.memory_service"]
+    n114["recent_facts"]
+    n115["remember"]
+  end
+  subgraph domain_services_order_service["domain.services.order_service"]
+    n116["_event"]
+    n117["_free_driver"]
+    n118["_get_order"]
+    n119["assign_driver"]
+    n120["create_order"]
+    n121["driver_distance_snapshot"]
+    n122["get_order"]
+    n123["list_orders"]
+    n124["transition"]
+  end
+  subgraph domain_services_payment_service["domain.services.payment_service"]
+    n125["PaymentProvider.charge"]
+    n126["SandboxProvider.charge"]
+    n127["StripeProvider.__init__"]
+    n128["StripeProvider.charge"]
+    n129["get_payment"]
+    n130["list_payments"]
+    n131["pay_order"]
+    n132["resolve_provider"]
+  end
+  subgraph domain_services_pricing_service["domain.services.pricing_service"]
+    n133["Quote.as_dict"]
+    n134["quote_delivery"]
+  end
+  subgraph domain_services_promotion_service["domain.services.promotion_service"]
+    n135["_expired"]
+    n136["active_coupon"]
+    n137["apply_discount"]
+  end
+  subgraph domain_services_review_service["domain.services.review_service"]
+    n138["create_review"]
+    n139["list_for_restaurant"]
+  end
+  subgraph domain_services_route_service["domain.services.route_service"]
+    n140["_endpoint_gaps_m"]
+    n141["_fetch_geometry"]
+    n142["_rounded"]
+    n143["capture_for_order"]
+    n144["geojson_for_order"]
+  end
+  subgraph domain_services_sales_service["domain.services.sales_service"]
+    n145["snapshot"]
+    n146["weekly_report"]
+  end
+  subgraph domain_services_tenant_service["domain.services.tenant_service"]
+    n147["by_slug"]
+    n148["context_tenant_id"]
+    n149["default_id"]
+    n150["effective_settings"]
+    n151["resolve_default"]
+    n152["set_overrides"]
+    n153["stamp_payload"]
+  end
+  n3 --> n1
+  n55 --> n61
+  n57 --> n62
+  n59 --> n58
+  n60 --> n58
+  n63 --> n59
+  n63 --> n60
+  n65 --> n66
+  n69 --> n67
+  n69 --> n68
+  n71 --> n68
+  n77 --> n153
+  n78 --> n61
+  n78 --> n75
+  n78 --> n76
+  n78 --> n153
+  n79 --> n77
+  n80 --> n51
+  n80 --> n63
+  n83 --> n82
+  n83 --> n86
+  n86 --> n81
+  n86 --> n85
+  n91 --> n89
+  n93 --> n92
+  n94 --> n92
+  n95 --> n61
+  n97 --> n98
+  n101 --> n98
+  n103 --> n99
+  n104 --> n100
+  n104 --> n101
+  n104 --> n102
+  n104 --> n103
+  n104 --> n105
+  n106 --> n96
+  n106 --> n97
+  n106 --> n104
+  n108 --> n148
+  n111 --> n106
+  n111 --> n109
+  n112 --> n107
+  n112 --> n108
+  n112 --> n110
+  n112 --> n111
+  n112 --> n148
+  n113 --> n107
+  n113 --> n108
+  n113 --> n110
+  n113 --> n111
+  n114 --> n148
+  n115 --> n148
+  n116 --> n153
+  n117 --> n77
+  n119 --> n77
+  n119 --> n80
+  n119 --> n116
+  n119 --> n118
+  n120 --> n72
+  n120 --> n83
+  n120 --> n84
+  n120 --> n88
+  n120 --> n106
+  n120 --> n116
+  n120 --> n134
+  n120 --> n136
+  n120 --> n137
+  n120 --> n143
+  n120 --> n148
+  n120 --> n150
+  n121 --> n61
+  n122 --> n118
+  n124 --> n116
+  n124 --> n117
+  n124 --> n118
+  n129 --> n148
+  n130 --> n148
+  n131 --> n132
+  n131 --> n148
+  n131 --> n153
+  n134 --> n63
+  n134 --> n65
+  n136 --> n135
+  n136 --> n148
+  n138 --> n148
+  n139 --> n148
+  n140 --> n61
+  n143 --> n61
+  n143 --> n140
+  n143 --> n141
+  n143 --> n142
+  n144 --> n142
+  n145 --> n3
+  n145 --> n93
+  n146 --> n3
+  n146 --> n93
+  n148 --> n149
+  n149 --> n151
+  n150 --> n148
+  classDef visited fill:#d1fae5,stroke:#047857;
+  classDef unvisited fill:#ffffff,stroke:#9ca3af,stroke-dasharray:5 5;
+  class n0 visited;
+  class n1 visited;
+  class n2 visited;
+  class n3 visited;
+  class n4 visited;
+  class n5 unvisited;
+  class n6 unvisited;
+  class n7 visited;
+  class n8 unvisited;
+  class n9 visited;
+  class n10 unvisited;
+  class n11 visited;
+  class n12 unvisited;
+  class n13 visited;
+  class n14 unvisited;
+  class n15 visited;
+  class n16 unvisited;
+  class n17 visited;
+  class n18 unvisited;
+  class n19 visited;
+  class n20 visited;
+  class n21 visited;
+  class n22 unvisited;
+  class n23 unvisited;
+  class n24 unvisited;
+  class n25 visited;
+  class n26 unvisited;
+  class n27 visited;
+  class n28 unvisited;
+  class n29 visited;
+  class n30 unvisited;
+  class n31 visited;
+  class n32 visited;
+  class n33 visited;
+  class n34 visited;
+  class n35 visited;
+  class n36 unvisited;
+  class n37 visited;
+  class n38 unvisited;
+  class n39 visited;
+  class n40 unvisited;
+  class n41 visited;
+  class n42 unvisited;
+  class n43 visited;
+  class n44 unvisited;
+  class n45 visited;
+  class n46 unvisited;
+  class n47 visited;
+  class n48 unvisited;
+  class n49 visited;
+  class n50 unvisited;
+  class n51 visited;
+  class n52 visited;
+  class n53 visited;
+  class n54 unvisited;
+  class n55 visited;
+  class n56 visited;
+  class n57 visited;
+  class n58 visited;
+  class n59 visited;
+  class n60 visited;
+  class n61 visited;
+  class n62 visited;
+  class n63 visited;
+  class n64 unvisited;
+  class n65 visited;
+  class n66 visited;
+  class n67 visited;
+  class n68 visited;
+  class n69 visited;
+  class n70 visited;
+  class n71 visited;
+  class n72 visited;
+  class n73 visited;
+  class n74 visited;
+  class n75 visited;
+  class n76 visited;
+  class n77 visited;
+  class n78 visited;
+  class n79 visited;
+  class n80 visited;
+  class n81 visited;
+  class n82 visited;
+  class n83 visited;
+  class n84 visited;
+  class n85 unvisited;
+  class n86 visited;
+  class n87 visited;
+  class n88 visited;
+  class n89 visited;
+  class n90 visited;
+  class n91 visited;
+  class n92 visited;
+  class n93 visited;
+  class n94 visited;
+  class n95 visited;
+  class n96 visited;
+  class n97 visited;
+  class n98 visited;
+  class n99 visited;
+  class n100 visited;
+  class n101 unvisited;
+  class n102 unvisited;
+  class n103 visited;
+  class n104 visited;
+  class n105 visited;
+  class n106 visited;
+  class n107 visited;
+  class n108 visited;
+  class n109 visited;
+  class n110 visited;
+  class n111 visited;
+  class n112 visited;
+  class n113 visited;
+  class n114 visited;
+  class n115 unvisited;
+  class n116 visited;
+  class n117 visited;
+  class n118 visited;
+  class n119 visited;
+  class n120 visited;
+  class n121 unvisited;
+  class n122 visited;
+  class n123 visited;
+  class n124 visited;
+  class n125 unvisited;
+  class n126 visited;
+  class n127 visited;
+  class n128 visited;
+  class n129 visited;
+  class n130 visited;
+  class n131 visited;
+  class n132 visited;
+  class n133 unvisited;
+  class n134 visited;
+  class n135 visited;
+  class n136 visited;
+  class n137 visited;
+  class n138 visited;
+  class n139 visited;
+  class n140 visited;
+  class n141 unvisited;
+  class n142 visited;
+  class n143 visited;
+  class n144 visited;
+  class n145 visited;
+  class n146 visited;
+  class n147 visited;
+  class n148 visited;
+  class n149 visited;
+  class n150 visited;
+  class n151 visited;
+  class n152 visited;
+  class n153 visited;

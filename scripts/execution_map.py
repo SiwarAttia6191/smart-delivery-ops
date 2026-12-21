@@ -302,6 +302,11 @@ class TourPlugin:
         self.tours: dict[str, set[str]] = {}
         self.all_tests: list[str] = []
         self._lock = threading.Lock()
+        # Install once, before any test fixture creates its TestClient portal
+        # thread: threads created later inherit this profiler. Per-test hooks
+        # only toggle `self.current`, so async handlers on a pre-existing
+        # event-loop thread are traced too.
+        threading.setprofile(self._profile)
 
     def _profile(self, frame: Any, event: str, arg: Any) -> None:
         if event != "call" or self.current is None:
@@ -323,13 +328,15 @@ class TourPlugin:
         self.tours.setdefault(item.nodeid, set())
         old = sys.getprofile()
         sys.setprofile(self._profile)
-        threading.setprofile(self._profile)
         try:
             yield
         finally:
             sys.setprofile(old)
-            threading.setprofile(None)
             self.current = None
+
+    def stop(self) -> None:
+        """Remove the thread profiler installed for this plugin."""
+        threading.setprofile(None)
 
 
 def _impact(
@@ -458,6 +465,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         [*args.tests, "-q", "--disable-warnings", "-p", "no:cacheprovider"],
         plugins=[plugin],
     )
+    plugin.stop()
     if exit_code != 0:
         raise SystemExit(f"execution_map: pytest exited with {exit_code}")
 

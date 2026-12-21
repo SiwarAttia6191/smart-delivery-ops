@@ -1,0 +1,60 @@
+flowchart LR
+  subgraph core_config["core.config"]
+    n0["Settings._absorb_secret_files"]
+    n1["_url_with_password"]
+    n2["get_settings"]
+  end
+  subgraph core_database["core.database"]
+    n3["create_all"]
+    n4["run_migrations"]
+  end
+  subgraph core_exceptions["core.exceptions"]
+    n5["ImportRejectedError.__init__"]
+  end
+  subgraph core_logging["core.logging"]
+    n6["configure_logging"]
+  end
+  subgraph core_security["core.security"]
+    n7["create_access_token"]
+    n8["decode_access_token"]
+    n9["hash_password"]
+    n10["role_can_write"]
+    n11["verify_password"]
+  end
+  subgraph core_tenancy["core.tenancy"]
+    n12["_guc_value"]
+    n13["_pin_transaction_tenant"]
+    n14["_seed_default_tenant"]
+    n15["_set_bypass"]
+    n16["install_listeners"]
+    n17["mark_tenant_bypass"]
+    n18["reset_request_tenant"]
+    n19["set_request_tenant"]
+  end
+  n0 --> n1
+  n7 --> n2
+  n8 --> n2
+  n13 --> n12
+  n17 --> n15
+  classDef visited fill:#d1fae5,stroke:#047857;
+  classDef unvisited fill:#ffffff,stroke:#9ca3af,stroke-dasharray:5 5;
+  class n0 visited;
+  class n1 visited;
+  class n2 unvisited;
+  class n3 unvisited;
+  class n4 unvisited;
+  class n5 visited;
+  class n6 unvisited;
+  class n7 visited;
+  class n8 visited;
+  class n9 visited;
+  class n10 visited;
+  class n11 visited;
+  class n12 unvisited;
+  class n13 visited;
+  class n14 visited;
+  class n15 unvisited;
+  class n16 unvisited;
+  class n17 unvisited;
+  class n18 visited;
+  class n19 visited;
