@@ -1,0 +1,168 @@
+flowchart LR
+  subgraph ml_evals_copilot_health["ml.evals.copilot_health"]
+    n0["_client"]
+    n1["bucket_by_day"]
+    n2["collect"]
+    n3["main"]
+    n4["render_digest"]
+  end
+  subgraph ml_evals_mine_degradations["ml.evals.mine_degradations"]
+    n5["_client"]
+    n6["_flatten_mined"]
+    n7["cluster"]
+    n8["exception_key"]
+    n9["fetch_degraded"]
+    n10["main"]
+    n11["mine"]
+    n12["promote"]
+    n13["tools_from_artifact"]
+  end
+  subgraph ml_evals_run_copilot_eval["ml.evals.run_copilot_eval"]
+    n14["log_to_mlflow"]
+    n15["main"]
+  end
+  subgraph ml_pipelines_forecast_demand["ml.pipelines.forecast_demand"]
+    n16["build_pooled_training"]
+    n17["forecast_zones"]
+    n18["load_zone_frames"]
+    n19["local_hours_to_utc"]
+    n20["main"]
+    n21["store_forecasts"]
+  end
+  subgraph ml_training_benchmark_demand["ml.training.benchmark_demand"]
+    n22["git_sha"]
+    n23["lightgbm_predict"]
+    n24["load_series"]
+    n25["main"]
+    n26["max_event_id"]
+    n27["mean_of"]
+    n28["prophet_predict"]
+    n29["reindex_hourly"]
+    n30["render_report"]
+    n31["score"]
+    n32["seasonal_naive_predict"]
+  end
+  subgraph ml_training_benchmark_eta["ml.training.benchmark_eta"]
+    n33["TempModelArtifact.__init__"]
+    n34["TempModelArtifact.log_and_register"]
+    n35["bucket_of"]
+    n36["git_sha"]
+    n37["heuristic_minutes"]
+    n38["hour_block"]
+    n39["lightgbm_minutes"]
+    n40["load_realized_deliveries"]
+    n41["main"]
+    n42["max_event_id"]
+    n43["osrm_minutes"]
+    n44["render_report"]
+    n45["score"]
+  end
+  subgraph ml_training_drift_watch["ml.training.drift_watch"]
+    n46["latest_lightgbm_metrics"]
+    n47["main"]
+  end
+  subgraph ml_training_ml_artifacts["ml.training.ml_artifacts"]
+    n48["_matplotlib"]
+    n49["_safe"]
+    n50["_slug"]
+    n51["log_demand_artifacts"]
+    n52["log_eta_artifacts"]
+  end
+  n3 --> n0
+  n3 --> n1
+  n3 --> n2
+  n3 --> n4
+  n7 --> n8
+  n9 --> n13
+  n10 --> n11
+  n10 --> n12
+  n11 --> n5
+  n11 --> n7
+  n11 --> n9
+  n12 --> n6
+  n15 --> n14
+  n20 --> n16
+  n20 --> n17
+  n20 --> n18
+  n20 --> n21
+  n21 --> n19
+  n23 --> n27
+  n25 --> n22
+  n25 --> n23
+  n25 --> n24
+  n25 --> n26
+  n25 --> n28
+  n25 --> n29
+  n25 --> n30
+  n25 --> n31
+  n25 --> n32
+  n41 --> n36
+  n41 --> n37
+  n41 --> n39
+  n41 --> n40
+  n41 --> n42
+  n41 --> n43
+  n41 --> n44
+  n41 --> n45
+  n47 --> n46
+  n51 --> n48
+  n51 --> n49
+  n51 --> n50
+  n52 --> n48
+  n52 --> n49
+  n52 --> n50
+  classDef visited fill:#d1fae5,stroke:#047857;
+  classDef unvisited fill:#ffffff,stroke:#9ca3af,stroke-dasharray:5 5;
+  class n0 unvisited;
+  class n1 unvisited;
+  class n2 unvisited;
+  class n3 unvisited;
+  class n4 unvisited;
+  class n5 unvisited;
+  class n6 visited;
+  class n7 unvisited;
+  class n8 visited;
+  class n9 unvisited;
+  class n10 unvisited;
+  class n11 unvisited;
+  class n12 visited;
+  class n13 unvisited;
+  class n14 unvisited;
+  class n15 unvisited;
+  class n16 unvisited;
+  class n17 unvisited;
+  class n18 unvisited;
+  class n19 visited;
+  class n20 unvisited;
+  class n21 unvisited;
+  class n22 unvisited;
+  class n23 unvisited;
+  class n24 unvisited;
+  class n25 unvisited;
+  class n26 unvisited;
+  class n27 unvisited;
+  class n28 unvisited;
+  class n29 unvisited;
+  class n30 unvisited;
+  class n31 unvisited;
+  class n32 unvisited;
+  class n33 unvisited;
+  class n34 unvisited;
+  class n35 unvisited;
+  class n36 unvisited;
+  class n37 unvisited;
+  class n38 unvisited;
+  class n39 unvisited;
+  class n40 unvisited;
+  class n41 unvisited;
+  class n42 unvisited;
+  class n43 unvisited;
+  class n44 unvisited;
+  class n45 unvisited;
+  class n46 unvisited;
+  class n47 unvisited;
+  class n48 unvisited;
+  class n49 unvisited;
+  class n50 unvisited;
+  class n51 unvisited;
+  class n52 unvisited;

@@ -1,0 +1,220 @@
+flowchart LR
+  subgraph apps_copilot_corpus["apps.copilot.corpus"]
+    n0["add_chunk"]
+  end
+  subgraph apps_copilot_eval_sink["apps.copilot.eval_sink"]
+    n1["_langsmith_client"]
+    n2["_verdict_comment"]
+    n3["dispatch"]
+    n4["log_to_langsmith"]
+    n5["sinks"]
+  end
+  subgraph apps_copilot_evals["apps.copilot.evals"]
+    n6["_extract_tool_sequence"]
+    n7["_scripted_provider_for"]
+    n8["_shape_checks"]
+    n9["load_eval_set"]
+    n10["run_case"]
+    n11["run_eval"]
+  end
+  subgraph apps_copilot_graph["apps.copilot.graph"]
+    n12["_checkpoint_dsn"]
+    n13["_current_session"]
+    n14["_postgres_checkpointer"]
+    n15["_reduce_messages"]
+    n16["_summarize_failures"]
+    n17["bind_session"]
+    n18["build_graph"]
+    n19["run_copilot"]
+  end
+  subgraph apps_copilot_guardrails["apps.copilot.guardrails"]
+    n20["screen_question"]
+  end
+  subgraph apps_copilot_narrator["apps.copilot.narrator"]
+    n21["_get_json"]
+    n22["_get_prometheus"]
+    n23["_live_provider"]
+    n24["_prompt_text"]
+    n25["_scripted_narration"]
+    n26["attach_narration"]
+    n27["gather_evidence"]
+    n28["narrate"]
+  end
+  subgraph apps_copilot_providers_base["apps.copilot.providers.base"]
+    n29["Provider.chat"]
+    n30["ProviderReply.model_dump"]
+    n31["ProviderReply.wants_tools"]
+    n32["ToolCall.model_dump"]
+  end
+  subgraph apps_copilot_providers_embeddings["apps.copilot.providers.embeddings"]
+    n33["HashEmbeddings.embed"]
+    n34["OpenAIEmbeddings.__init__"]
+    n35["OpenAIEmbeddings._lazy_client"]
+    n36["OpenAIEmbeddings.embed"]
+    n37["_hash_vector"]
+    n38["_provider"]
+    n39["embed"]
+    n40["embed_strict"]
+  end
+  subgraph apps_copilot_providers_factory["apps.copilot.providers.factory"]
+    n41["build_provider_chain"]
+    n42["build_scripted_provider"]
+  end
+  subgraph apps_copilot_providers_openai_client["apps.copilot.providers.openai_client"]
+    n43["OpenAIProvider.__init__"]
+    n44["OpenAIProvider._to_sdk_messages"]
+    n45["OpenAIProvider._to_sdk_tools"]
+    n46["OpenAIProvider.chat"]
+  end
+  subgraph apps_copilot_providers_scripted["apps.copilot.providers.scripted"]
+    n47["ScriptedProvider.__init__"]
+    n48["ScriptedProvider.chat"]
+  end
+  subgraph apps_copilot_retriever["apps.copilot.retriever"]
+    n49["_cosine"]
+    n50["_parse_vector"]
+    n51["chunk_document"]
+    n52["search_docs"]
+    n53["search_docs_tool"]
+  end
+  subgraph apps_copilot_studio_graph["apps.copilot.studio_graph"]
+    n54["_studio_provider"]
+    n55["make_graph"]
+  end
+  subgraph apps_copilot_tools["apps.copilot.tools"]
+    n56["ToolSpec.validate"]
+    n57["_analytics_by_tenant"]
+    n58["_analytics_summary"]
+    n59["_caller_can_write"]
+    n60["_forecast_next_24h"]
+    n61["_mark_item_sold_out"]
+    n62["_orders_recent"]
+    n63["_recall_facts"]
+    n64["_remember_fact"]
+    n65["_search_docs"]
+    n66["build_registry"]
+    n67["execute_tool"]
+    n68["tool_schemas"]
+  end
+  subgraph apps_copilot_tracing["apps.copilot.tracing"]
+    n69["trace_run"]
+  end
+  n3 --> n4
+  n3 --> n5
+  n4 --> n1
+  n4 --> n2
+  n9 --> n66
+  n10 --> n6
+  n10 --> n7
+  n10 --> n8
+  n10 --> n19
+  n10 --> n20
+  n10 --> n66
+  n11 --> n9
+  n11 --> n10
+  n14 --> n12
+  n18 --> n13
+  n18 --> n67
+  n18 --> n68
+  n19 --> n14
+  n19 --> n16
+  n19 --> n17
+  n19 --> n18
+  n19 --> n69
+  n26 --> n27
+  n26 --> n28
+  n27 --> n21
+  n27 --> n22
+  n28 --> n23
+  n28 --> n24
+  n28 --> n25
+  n33 --> n37
+  n36 --> n35
+  n39 --> n37
+  n40 --> n38
+  n41 --> n42
+  n46 --> n44
+  n46 --> n45
+  n52 --> n39
+  n52 --> n49
+  n52 --> n50
+  n53 --> n52
+  n54 --> n41
+  n55 --> n17
+  n55 --> n18
+  n55 --> n54
+  n55 --> n66
+  n61 --> n59
+  n64 --> n59
+  classDef visited fill:#d1fae5,stroke:#047857;
+  classDef unvisited fill:#ffffff,stroke:#9ca3af,stroke-dasharray:5 5;
+  class n0 visited;
+  class n1 visited;
+  class n2 visited;
+  class n3 visited;
+  class n4 visited;
+  class n5 visited;
+  class n6 visited;
+  class n7 visited;
+  class n8 visited;
+  class n9 visited;
+  class n10 visited;
+  class n11 visited;
+  class n12 visited;
+  class n13 visited;
+  class n14 visited;
+  class n15 visited;
+  class n16 visited;
+  class n17 visited;
+  class n18 visited;
+  class n19 visited;
+  class n20 visited;
+  class n21 visited;
+  class n22 visited;
+  class n23 visited;
+  class n24 visited;
+  class n25 visited;
+  class n26 visited;
+  class n27 visited;
+  class n28 visited;
+  class n29 unvisited;
+  class n30 visited;
+  class n31 visited;
+  class n32 visited;
+  class n33 unvisited;
+  class n34 unvisited;
+  class n35 unvisited;
+  class n36 unvisited;
+  class n37 visited;
+  class n38 unvisited;
+  class n39 visited;
+  class n40 unvisited;
+  class n41 visited;
+  class n42 visited;
+  class n43 visited;
+  class n44 visited;
+  class n45 visited;
+  class n46 visited;
+  class n47 visited;
+  class n48 visited;
+  class n49 visited;
+  class n50 visited;
+  class n51 visited;
+  class n52 visited;
+  class n53 unvisited;
+  class n54 unvisited;
+  class n55 unvisited;
+  class n56 visited;
+  class n57 visited;
+  class n58 visited;
+  class n59 visited;
+  class n60 visited;
+  class n61 visited;
+  class n62 visited;
+  class n63 unvisited;
+  class n64 visited;
+  class n65 visited;
+  class n66 visited;
+  class n67 visited;
+  class n68 visited;
+  class n69 visited;
