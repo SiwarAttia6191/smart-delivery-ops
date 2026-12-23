@@ -193,3 +193,56 @@ testoor impact shop.graph.json --changed largest --tours . --suffix _test.py
 - Repository metadata verified 2026-12-21: `mayouni/haro` (MIT, release
   `v0.51-269f15a`), `mayouni/stzlib` (MIT, no releases), `mayouni/testoor-book`
   (examples present).
+
+## 8 · The change-impact workflow (this repository)
+
+The records built by #385–#386 are not documentation-only: they are the input
+to a repeatable post-change routine. After editing a function:
+
+1. **Ask what the change reaches** (instant, no test run — answers come from
+   the saved record):
+
+   ```bash
+   .venv/Scripts/python.exe scripts/code_map.py \
+       --from docs/guides/assets/code-map.json --changed order_service.create_order
+   ```
+
+   It prints the reach (the function plus every caller, transitively) and two
+   selections: `selected_by_test_text` (the conservative Testoor-with-Python
+   word match — over-selects, never under-selects) and `selected_by_tour`
+   (tests whose recorded execution actually visited the reach).
+
+2. **Rerun only the impacted tests** first, for a fast signal:
+
+   ```bash
+   .venv/Scripts/python.exe -m pytest tests/unit/test_order_lifecycle.py \
+       tests/integration/test_api_orders.py -q
+   ```
+
+3. **Run the full gate before pushing** — always, unchanged from the standing
+   rule (`scripts/run_gates.py`):
+
+   ```bash
+   PIP_USER=0 .venv/Scripts/python.exe scripts/run_gates.py
+   ```
+
+4. **Refresh the records when the code shape changed** (new functions, new
+   call edges, new tests) so the next query sees the new graph:
+
+   ```bash
+   .venv/Scripts/python.exe scripts/code_map.py          # full suite, ~5 min
+   .venv/Scripts/python.exe scripts/execution_map.py ...  # order slice only
+   ```
+
+The two maps: [code-map.md](code-map.md) answers "which tests does this
+change concern?" per layer; [order-lifecycle-map.md](order-lifecycle-map.md)
+shows the slice's tours and unvisited functions in detail.
+
+**Known instrumented-run caveat:** `test_quote_path_floods_into_429` asserts
+a wall-clock property (the rate limiter's bucket must not refill across 61
+rapid requests). `sys.setprofile` slows each request enough to change that
+outcome, so `TourPlugin` suspends profiling for it
+(`TIMING_SENSITIVE_TESTS` in `scripts/execution_map.py`); the test itself is
+untouched and the limiter's other paths stay covered by its sibling tests.
+The general lesson stands: **a profiler is not observationally neutral —
+wall-clock-sensitive tests feel it first.**

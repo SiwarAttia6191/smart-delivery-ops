@@ -707,6 +707,7 @@ one commit and explains what landed and why.
 - [API reference](docs/api.md) — endpoint catalogue (also live at `/docs`)
 - [Data model](docs/data_model.md) — tables, relationships, order state machine
 - [ML design](docs/ml_design.md) — forecasting and ETA modelling plan
+- [Code map & test tours](docs/guides/code-map.md) — every Python layer as a call graph with per-test tours and a change-impact workflow (Testoor-style, `scripts/code_map.py`)
 
 ## 📄 License
 
