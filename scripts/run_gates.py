@@ -17,7 +17,22 @@ GATES: list[list[str]] = [
     [sys.executable, "scripts/check_inline_js.py"],
     [sys.executable, "-m", "mypy", "apps", "core", "domain", "scripts", "tests"],
     [sys.executable, "-m", "pytest", "-q", "--cov=apps", "--cov=core", "--cov=domain"],
-    [sys.executable, "-m", "pip_audit", "-r", "requirements.txt", "--progress-spinner", "off"],
+    # CVE-2026-92786 (OOB write parsing *text model files*): no fixed lightgbm
+    # release exists (every version <= 4.7.0 is affected). This repo only
+    # parses artifacts produced by its own training DAGs, never untrusted
+    # model files. Remove this ignore when upstream ships a patch, and bump
+    # the pin in requirements.txt in the same commit. (added 2026-12-26)
+    [
+        sys.executable,
+        "-m",
+        "pip_audit",
+        "-r",
+        "requirements.txt",
+        "--progress-spinner",
+        "off",
+        "--ignore-vuln",
+        "CVE-2026-92786",
+    ],
 ]
 
 
