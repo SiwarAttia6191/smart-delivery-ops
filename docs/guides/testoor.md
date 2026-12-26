@@ -199,6 +199,18 @@ testoor impact shop.graph.json --changed largest --tours . --suffix _test.py
 The records built by #385–#386 are not documentation-only: they are the input
 to a repeatable post-change routine. After editing a function:
 
+```mermaid
+flowchart TD
+  A["edit a function"] --> B["step 1 · ask the record: code_map.py --from docs/guides/assets/code-map.json --changed fn"]
+  B --> C["reach + selected_by_test_text + selected_by_tour"]
+  C --> D["step 2 · rerun only the selected tests (pytest -q)"]
+  D --> E{"green?"}
+  E -- "no" --> A
+  E -- "yes" --> F["step 3 · full gate: scripts/run_gates.py → ALL GATES GREEN"]
+  F --> G["branch + PR as always"]
+  B -. "step 4 · code shape changed: regenerate (~5 min)" .-> H["code_map.py rewrites code-map.json + 7 layer .mmd files"]
+```
+
 1. **Ask what the change reaches** (instant, no test run — answers come from
    the saved record):
 
