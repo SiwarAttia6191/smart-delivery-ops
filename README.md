@@ -708,6 +708,8 @@ one commit and explains what landed and why.
 - [Data model](docs/data_model.md) — tables, relationships, order state machine
 - [ML design](docs/ml_design.md) — forecasting and ETA modelling plan
 - [Code map & test tours](docs/guides/code-map.md) — every Python layer as a call graph with per-test tours and a change-impact workflow (Testoor-style, `scripts/code_map.py`)
+- [Order-lifecycle execution map](docs/guides/order-lifecycle-map.md) — the create-order slice: per-test tours, unvisited functions, and the impact-query spot-check
+- [Testoor adoption & verdict](docs/guides/testoor.md) — the verified Testoor data model (call graph + test tours), the stdlib fallback that produces the same records, and the §8 post-change workflow with its diagram
 
 ## 📄 License
 
