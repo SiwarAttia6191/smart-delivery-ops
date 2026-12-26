@@ -93,7 +93,14 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-deps
       - name: pip-audit (production dependencies)
-        run: pip-audit -r requirements.txt --progress-spinner off
+        # CVE-2026-92786 (OOB write parsing *text model files*): no fixed
+        # lightgbm release exists (every version <= 4.7.0 is affected); this
+        # repo only parses artifacts from its own training DAGs. Remove the
+        # ignore when upstream ships a patch and bump the pin in the same
+        # commit. (added 2026-12-26, mirrors scripts/run_gates.py)
+        run: >-
+          pip-audit -r requirements.txt --progress-spinner off
+          --ignore-vuln CVE-2026-92786
 
   test:
     needs: changes
